@@ -29,7 +29,7 @@ A visitor arrives at the SAA 2025 application and needs to authenticate using th
 1. **Given** the user is not authenticated, **When** they visit the application root URL, **Then** the Login screen is displayed with the "LOGIN With Google" button visible.
 2. **Given** the user is on the Login screen, **When** they click the "LOGIN With Google" button, **Then** the Google OAuth consent screen is opened.
 3. **Given** the user completes Google OAuth successfully, **When** the callback is processed, **Then** the user is redirected to the main application dashboard and a session is created.
-4. **Given** the user denies Google OAuth consent or an error occurs, **When** the callback is processed, **Then** the user is returned to the Login screen with an appropriate error message.
+4. **Given** the user denies Google OAuth consent or an error occurs, **When** the callback is processed, **Then** the user is returned to the Login screen with the error message "Account not authorized" (or relevant error for other failure types).
 5. **Given** the user is already authenticated, **When** they visit the login URL, **Then** they are automatically redirected to the main application dashboard.
 
 ---
@@ -46,7 +46,7 @@ A visitor wants to change the display language of the application between Vietna
 
 1. **Given** the user is on the Login screen with language set to "VN", **When** they click the language selector, **Then** a dropdown appears showing available language options.
 2. **Given** the language dropdown is open, **When** the user selects a different language (e.g., "EN"), **Then** the dropdown closes and all UI text on the page updates to the selected language.
-3. **Given** the user has selected a language, **When** they refresh the page, **Then** the selected language preference is preserved.
+3. **Given** the user has selected a language (e.g., "EN"), **When** they refresh the page, **Then** the URL retains `?lang=en` and the selected language is preserved.
 
 ---
 
@@ -68,7 +68,7 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 ### Edge Cases
 
 - What happens when Google OAuth service is unavailable? Display a user-friendly error and retry option.
-- What happens when the user's Google account is not authorized for SAA 2025? Display an access-denied message with instructions.
+- What happens when the user's Google account is not authorized for SAA 2025? Display "Account not authorized" error message with a retry option.
 - What happens when JavaScript is disabled? The page should render server-side with the login button still functional (SSR).
 - What happens on very slow connections? The login button should show a loading state to prevent double-clicks.
 - What happens if the browser blocks the OAuth popup? Display a message instructing the user to allow popups and provide a direct link fallback.
@@ -123,12 +123,12 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Google OAuth login as the primary authentication method.
+- **FR-001**: System MUST provide Google OAuth login as the primary authentication method. Any valid Google account is allowed (no domain restriction).
 - **FR-002**: System MUST redirect authenticated users away from the login page to the dashboard.
 - **FR-003**: System MUST create and persist a user session upon successful Google OAuth callback.
-- **FR-004**: System MUST display an error message when authentication fails or is denied.
+- **FR-004**: System MUST display a specific error message when authentication fails: "Account not authorized" for unauthorized accounts, and appropriate messages for other failure types (network error, OAuth denied, etc.).
 - **FR-005**: System MUST support language switching between Vietnamese and English.
-- **FR-006**: System MUST preserve the selected language preference across page reloads.
+- **FR-006**: System MUST preserve the selected language preference via query string parameter (`?lang=vi` or `?lang=en`). When the user switches language, the URL updates with the `lang` param. If no `lang` param is present, default to Vietnamese (`vi`).
 - **FR-007**: Login button MUST show a loading/disabled state while OAuth is in progress to prevent double-clicks.
 
 ### Technical Requirements
@@ -143,7 +143,7 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 
 - **User**: Google profile information (email, name, avatar) stored via Supabase Auth.
 - **Session**: Authentication token managed by Supabase, refreshed via middleware.
-- **Language Preference**: Stored in cookie or localStorage for persistence.
+- **Language Preference**: Persisted via URL query string (`?lang=vi` or `?lang=en`). Default: `vi`.
 
 ---
 
@@ -162,7 +162,7 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 | State | Storage | Description |
 |-------|---------|-------------|
 | Session | Supabase Auth (httpOnly cookie) | Managed by `@supabase/ssr` middleware; checked on every request |
-| Language preference | Cookie (`locale`) | Persists selected language (`vi` / `en`); read server-side for SSR |
+| Language preference | URL query string (`?lang=vi`) | Persists selected language (`vi` / `en`); read server-side via search params for SSR. Default: `vi` |
 | Redirect URL | URL search param (`?redirect=`) | Original URL before auth redirect; used to return user to intended page after login |
 
 ### Loading & Error States
