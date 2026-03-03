@@ -128,8 +128,10 @@ src/
 │   ├── page.tsx                      # MODIFY — Replace placeholder with full Homepage content (Server Component)
 │   ├── awards/
 │   │   └── page.tsx                  # NEW — Placeholder Awards page (navigation target)
-│   └── kudos/
-│       └── page.tsx                  # NEW — Placeholder Kudos page (navigation target)
+│   ├── kudos/
+│   │   └── page.tsx                  # NEW — Placeholder Kudos page (navigation target)
+│   └── standards/
+│       └── page.tsx                  # NEW — Placeholder Standards page (footer nav target)
 ├── components/
 │   ├── common/
 │   │   ├── Header.tsx                # MODIFY — Add variant prop; "full" renders logo+nav+notification+lang+profile; "minimal" keeps current Login behavior; migrate fixed → sticky
@@ -221,6 +223,8 @@ src/
    - Awards: `awardsLabel`, `awardsTitle`, `awardsDescription`, `awardDetail`
    - Kudos: `kudosLabel`, `kudosTitle`, `kudosDescription`, `kudosDetail`
    - Profile menu: `profileMenuProfile`, `profileMenuSignOut`, `profileMenuAdminDashboard`
+   - Accessibility: `notificationLabel` ("Notifications"), `widgetQuickActions` ("Quick actions")
+   - Metadata: `homePageTitle` ("SAA 2025 — ROOT FURTHER")
    - Footer: `footerCopyright` (already exists)
 7. **Extend `TranslationKeys`** type in `src/types/i18n.ts` with all new keys
 8. **Compress hero background**: Convert `hero-bg.jpg` (9.5MB) to WebP, target < 500KB. Use `next/image` with `sizes` and responsive srcSet.
@@ -238,7 +242,7 @@ The Header and Footer are shared INSTANCE components used across all pages. Upgr
    - **Migrate `position: fixed` → `position: sticky`** with `top: 0; z-index: 50`
    - Background: `rgba(16,20,23,0.80)` with `backdrop-filter: blur(10px)` (per design-style.md — note: current Login uses `#0B0F12/80%`, update to `#101417/80%`)
    - Height: 80px; padding: `12px 144px` (desktop), `12px 40px` (tablet), `12px 16px` (mobile)
-   - **Login page impact**: After migrating to `sticky`, remove any `pt-24`/`pt-28`/`pt-32` padding-top compensation from Login page content, since sticky doesn't push content down the same way fixed does. Re-test Login layout.
+   - **Login page impact**: Migrating from `fixed` to `sticky` changes layout behavior: `fixed` removes the header from document flow (hero renders behind it), while `sticky` keeps the header in flow (hero starts below it). The Login page's hero intentionally goes behind the header for the full-bleed effect. **Fix**: Add negative margin-top (`-mt-20` or `mt-[-80px]`) on Login's `<main>` element to pull the hero content back behind the sticky header. Alternatively, if Login's wrapper uses `relative` + full-screen hero, adjust the hero to use `min-h-screen` including the header height. Re-test Login layout visually at all breakpoints after the change.
    - **Logo click**: When on homepage (`/`), `window.scrollTo({ top: 0, behavior: 'smooth' })`. Otherwise navigate to `/`.
    - **ARIA**: Use semantic `<header>` element (already) with `<nav>` wrapper around NavLinks.
 
@@ -282,7 +286,8 @@ The Header and Footer are shared INSTANCE components used across all pages. Upgr
      - Normal: `color: #FFFFFF`, `background: transparent`
      - Hover: `background: rgba(255,234,158,0.10)`, `color: #FFEA9E`
      - Focus: `outline: 2px solid #FFEA9E`, `outline-offset: 2px`
-   - **`"minimal"` variant**: Copyright only (current Login behavior)
+   - **`"minimal"` variant**: Copyright only, **retains `position: absolute; bottom: 0`** (current Login behavior — pinned to bottom of relative container)
+   - **`"full"` variant positioning**: Remove `position: absolute; bottom: 0` — use normal document flow (`position: static`). The Homepage is scrollable, so the footer must sit at the natural end of the page content, not be pinned.
    - Padding: `40px 90px`, `border-top: 1px solid #2E3940`
    - Responsive: stack vertically on mobile, center-aligned
    - **ARIA**: Use semantic `<footer>` element with `<nav>` wrapper around footer links
@@ -438,17 +443,19 @@ The Header and Footer are shared INSTANCE components used across all pages. Upgr
      </div>
      ```
    - **Keyvisual gradient overlay**: `linear-gradient(12deg, #00101A 23.7%, rgba(0,18,29,0.46) 38.34%, rgba(0,19,32,0) 48.92%)` — different from Login gradients
-   - Set metadata: `title: "SAA 2025 — ROOT FURTHER"`
+   - Set metadata: `title: translations.homePageTitle` (i18n key `homePageTitle`, default "SAA 2025 — ROOT FURTHER")
    - **ARIA landmarks**: `<header>` (banner), `<main>` (main), `<footer>` (contentinfo), `<nav>` inside header and footer
 
 2. **Create placeholder pages** (minimal):
    - `src/app/awards/page.tsx`: Server Component, auth check, render "Awards Information — Coming Soon" with Header/Footer full variant
    - `src/app/kudos/page.tsx`: Server Component, auth check, render "Sun* Kudos — Coming Soon" with Header/Footer full variant
+   - `src/app/standards/page.tsx`: Server Component, auth check, render "Tieu chuan chung — Coming Soon" with Header/Footer full variant (linked from Footer nav)
 
 3. **Update Login page** after Header migration:
    - Verify Login still works with `Header variant="minimal"` + `sticky`
-   - Remove any compensatory padding-top if no longer needed
-   - Run Login page tests
+   - Add negative margin-top (`-mt-20`) on Login's `<main>` to restore hero-behind-header effect (see Phase 1, step 1 for details)
+   - Verify Footer `variant="minimal"` retains `absolute bottom-0` positioning
+   - Run Login page tests and visual check at all breakpoints
 
 4. **Responsive testing**: Verify all breakpoints (320px, 768px, 1024px, 1512px)
 5. **Accessibility audit**:
