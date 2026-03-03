@@ -1,0 +1,13 @@
+{
+  "heroDescription": "Bắt đầu hành trình của bạn cùng SAA 2025.\nĐăng nhập để khám phá!",
+  "loginButton": "LOGIN With Google",
+  "loginButtonLoading": "Đang đăng nhập...",
+  "footerCopyright": "Bản quyền thuộc về Sun* © 2025",
+  "langVi": "VN",
+  "langEn": "EN",
+  "errorUnauthorized": "Tài khoản không được ủy quyền",
+  "errorGeneric": "Đã xảy ra lỗi. Vui lòng thử lại.",
+  "errorTryAgain": "Thử lại",
+  "pageTitle": "SAA 2025 Đăng nhập",
+  "noscriptMessage": "Bạn cần bật JavaScript để sử dụng tính năng đăng nhập."
+}

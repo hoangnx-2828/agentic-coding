@@ -1,0 +1,13 @@
+{
+  "heroDescription": "Start your journey with SAA 2025.\nLog in to explore!",
+  "loginButton": "LOGIN With Google",
+  "loginButtonLoading": "Logging in...",
+  "footerCopyright": "Copyright belongs to Sun* © 2025",
+  "langVi": "VN",
+  "langEn": "EN",
+  "errorUnauthorized": "Account not authorized",
+  "errorGeneric": "An error occurred. Please try again.",
+  "errorTryAgain": "Try again",
+  "pageTitle": "SAA 2025 Login",
+  "noscriptMessage": "You need to enable JavaScript to use the login feature."
+}
