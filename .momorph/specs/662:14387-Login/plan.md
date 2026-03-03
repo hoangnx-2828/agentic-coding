@@ -72,6 +72,13 @@ Implement the Login screen for SAA 2025 — a full-bleed hero page with Google O
 - **Shared Components**: Header and Footer will be reusable across all pages
 - **API Contracts**: Supabase Auth SDK (no custom API needed beyond the callback route)
 
+### Spec Reconciliation Notes
+
+- **`/api/auth/login` POST** (spec prediction): NOT needed. Supabase client SDK's `signInWithOAuth()` handles OAuth initiation directly from the browser — it constructs the Google OAuth URL and redirects the user. No server-side endpoint is required to initiate login.
+- **Popup blocker edge case** (spec): NOT applicable. Supabase PKCE flow uses **full-page redirect** to Google's consent screen, not a popup window. The browser navigates away entirely, so popup blockers do not interfere.
+- **JS-disabled edge case** (spec): The LoginButton requires JavaScript since `signInWithOAuth()` is a client-side SDK call. For a no-JS fallback, the button would need a `<noscript>` message instructing users to enable JavaScript. This is acceptable given the app is a SPA-style React application.
+- **CSRF protection** (constitution III): The Supabase PKCE (Proof Key for Code Exchange) flow provides built-in CSRF protection via the `code_verifier`/`code_challenge` pair. No additional CSRF token is needed for the `/auth/callback` route.
+
 ### i18n Strategy (Simple)
 
 - JSON dictionary files: `src/libs/i18n/vi.json`, `src/libs/i18n/en.json`
@@ -112,9 +119,13 @@ src/
 │   │   ├── Header.tsx          # NEW — Reusable header (logo + language selector)
 │   │   ├── Footer.tsx          # NEW — Reusable footer (copyright)
 │   │   └── LanguageSelector.tsx # NEW — Language dropdown (Client Component)
-│   └── login/
-│       ├── LoginButton.tsx     # NEW — Google OAuth button (Client Component)
-│       └── HeroSection.tsx     # NEW — Hero content (key visual + text)
+│   ├── login/
+│   │   ├── LoginButton.tsx     # NEW — Google OAuth button (Client Component)
+│   │   └── HeroSection.tsx     # NEW — Hero content (key visual + text)
+│   └── icons/
+│       ├── GoogleIcon.tsx      # NEW — Google "G" logo icon component
+│       ├── ChevronDownIcon.tsx # NEW — Chevron down icon for dropdown
+│       └── FlagVnIcon.tsx      # NEW — Vietnamese flag icon
 ├── libs/
 │   ├── supabase/
 │   │   ├── client.ts           # EXISTS — No changes
@@ -127,6 +138,7 @@ src/
 ├── types/
 │   └── i18n.ts                 # NEW — Translation type definitions
 ├── middleware.ts                # NEW — Root middleware (auth redirect + session refresh)
+├── vitest.config.ts            # NEW — Vitest configuration (jsdom env, path aliases)
 └── public/
     └── images/
         ├── saa-logo.png        # NEW — SAA 2025 logo (download from Figma)
@@ -142,8 +154,11 @@ src/
 | `vitest` | latest | Test framework (dev dependency) |
 | `@testing-library/react` | latest | Component testing (dev dependency) |
 | `@vitejs/plugin-react` | latest | Vitest React support (dev dependency) |
+| `happy-dom` | latest | Vitest DOM environment (dev dependency) |
 
 > No new production dependencies needed — leverages existing Supabase + Next.js stack.
+>
+> **Test file convention**: Co-locate test files with source using `*.test.ts(x)` suffix (e.g., `LoginButton.test.tsx` next to `LoginButton.tsx`). Constitution allows both co-located and `__tests__/` — we choose co-located for discoverability.
 
 ---
 
@@ -157,8 +172,8 @@ src/
    - Hero background image → `public/images/hero-bg.jpg`
    - Google "G" icon (use official SVG or Icon Component)
    - Vietnamese flag icon (for language selector)
-2. Install dev dependencies: `vitest`, `@testing-library/react`, `@vitejs/plugin-react`
-3. Configure Vitest (`vitest.config.ts`)
+2. Install dev dependencies: `vitest`, `@testing-library/react`, `@vitejs/plugin-react`, `happy-dom`
+3. Configure Vitest (`vitest.config.ts`): happy-dom environment, `@/*` path alias, React plugin
 4. Add Montserrat + Montserrat Alternates fonts via `next/font/google` in `layout.tsx`
 5. Update `globals.css` with Login design tokens from `design-style.md`
 
@@ -204,6 +219,11 @@ src/
    - Dropdown with VN/EN options
    - Updates URL `?lang=` param via `useRouter().replace()`
    - Accessible: `aria-haspopup`, `aria-expanded`, keyboard navigation
+6. Create icon components in `src/components/icons/`:
+   - `GoogleIcon.tsx` — Official Google "G" logo as SVG component
+   - `ChevronDownIcon.tsx` — Dropdown chevron indicator
+   - `FlagVnIcon.tsx` — Vietnamese flag icon
+   - Per design-style.md: "Icons MUST be in Icon Components instead of svg files or img tags"
 
 ### Phase 3: Login Page Assembly (US1 + US3)
 
