@@ -198,6 +198,7 @@
 |-------|---------|
 | Default | transparent background |
 | Hover | background: rgba(255, 255, 255, 0.1), cursor: pointer |
+| Focus | outline: 2px solid rgba(255, 255, 255, 0.5), outline-offset: 2px |
 | Active | Opens dropdown (frame 721:4942) |
 
 ---
@@ -362,6 +363,8 @@ Screen (w: 1440, h: 1024, bg: #00101A, position: relative, overflow: hidden)
 ---
 
 ## Responsive Specifications
+
+> **Note**: Per constitution Principle II (Responsive-First Design), implementation MUST use a **mobile-first** approach — base Tailwind classes target mobile, with `md:` and `lg:` prefixes for tablet and desktop enhancements. The values below are listed desktop-first for clarity (matching the Figma 1440px design), but developers must invert when writing CSS/Tailwind.
 
 ### Breakpoints
 

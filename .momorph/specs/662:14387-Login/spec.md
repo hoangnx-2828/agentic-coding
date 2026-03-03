@@ -4,7 +4,7 @@
 **Frame Name**: `Login`
 **File Key**: `Z9KFZ0aAoOfkVEIPuwwkZl`
 **Created**: 2026-03-03
-**Status**: Draft
+**Status**: Reviewed
 
 ---
 
@@ -71,6 +71,9 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 - What happens when the user's Google account is not authorized for SAA 2025? Display an access-denied message with instructions.
 - What happens when JavaScript is disabled? The page should render server-side with the login button still functional (SSR).
 - What happens on very slow connections? The login button should show a loading state to prevent double-clicks.
+- What happens if the browser blocks the OAuth popup? Display a message instructing the user to allow popups and provide a direct link fallback.
+- What happens when the user navigates back after OAuth redirect? Redirect back to login if session was not created, or to dashboard if session exists.
+- What happens when the user arrives via a deep link (e.g., `/dashboard/profile`)? Preserve the original URL and redirect there after successful login instead of the default dashboard.
 
 ---
 
@@ -85,7 +88,7 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 | Language Selector (A.2) | `I662:14391;186:1601` | "VN" with flag icon and chevron, top-right | Click opens dropdown (frame `721:4942`) |
 | Hero Section (B) | `662:14393` | Full-width background with key visual and gradient overlay | Non-interactive |
 | Key Visual (B.1) | `662:14395` | "ROOT FURTHER" event title/branding image | Non-interactive |
-| Content Text (B.2) | `662:14753` | "Bat dau hanh trinh cua ban cung SAA 2025. Dang nhap de kham pha!" | Non-interactive |
+| Content Text (B.2) | `662:14753` | "Bắt đầu hành trình của bạn cùng SAA 2025. Đăng nhập để khám phá!" | Non-interactive |
 | Login Button (B.3) | `662:14425` | "LOGIN With Google" with Google icon, yellow background | Click initiates Google OAuth |
 | Background Gradient | `662:14392` | Left-to-right gradient overlay on hero image | Non-interactive |
 | Bottom Gradient | `662:14390` | Bottom gradient for depth effect | Non-interactive |
@@ -104,6 +107,13 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 - **Responsive breakpoints**: Mobile (320px+), Tablet (768px+), Desktop (1024px+)
 - **Animations/Transitions**: Button hover effect (shadow/elevation), language dropdown open/close
 - **Accessibility**: WCAG AA compliance, sufficient color contrast for text on dark background, keyboard-navigable login button and language selector
+  - Login button MUST have `role="button"` and be focusable via `Tab` key
+  - Language selector MUST have `aria-haspopup="listbox"` and `aria-expanded` state
+  - Language dropdown options MUST be navigable via `Arrow Up`/`Arrow Down` keys
+  - Key visual image MUST have descriptive `alt` text: "ROOT FURTHER - SAA 2025"
+  - Tab order: Logo → Language Selector → Login Button
+  - Screen reader: Announce page as "SAA 2025 Login" via `<title>` and `<h1>` (visually hidden if needed)
+  - Focus indicators MUST be visible on all interactive elements (see design-style.md Focus states)
 
 > See `design-style.md` for detailed visual specifications.
 
@@ -134,6 +144,35 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 - **User**: Google profile information (email, name, avatar) stored via Supabase Auth.
 - **Session**: Authentication token managed by Supabase, refreshed via middleware.
 - **Language Preference**: Stored in cookie or localStorage for persistence.
+
+---
+
+## State Management
+
+### Local State (Component-level)
+
+| State | Type | Default | Owner Component | Description |
+|-------|------|---------|-----------------|-------------|
+| `isLoggingIn` | `boolean` | `false` | `<LoginButton />` | True while OAuth flow is in progress; disables button and shows loading spinner |
+| `loginError` | `string \| null` | `null` | `<LoginPage />` | Error message from failed OAuth callback; displayed as toast or inline message |
+| `isLangDropdownOpen` | `boolean` | `false` | `<LanguageSelector />` | Controls language dropdown visibility |
+
+### Global State / Cookies
+
+| State | Storage | Description |
+|-------|---------|-------------|
+| Session | Supabase Auth (httpOnly cookie) | Managed by `@supabase/ssr` middleware; checked on every request |
+| Language preference | Cookie (`locale`) | Persists selected language (`vi` / `en`); read server-side for SSR |
+| Redirect URL | URL search param (`?redirect=`) | Original URL before auth redirect; used to return user to intended page after login |
+
+### Loading & Error States
+
+| State | Visual Behavior |
+|-------|-----------------|
+| Page loading | Server-rendered HTML appears immediately (SSR); background image uses `priority` for fast LCP |
+| OAuth in progress | Login button shows spinner icon, text changes to "Logging in...", button is disabled |
+| OAuth error | Error toast/banner appears below header with message and "Try again" action |
+| OAuth success | Brief redirect (no visible state — immediate navigation to dashboard or redirect URL) |
 
 ---
 
@@ -173,7 +212,7 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 - [x] Constitution document exists (`.momorph/constitution.md`)
 - [ ] API specifications available (`.momorph/API.yml`)
 - [ ] Database design completed (`.momorph/database.sql`)
-- [ ] Screen flow documented (`.momorph/SCREENFLOW.md`) — in progress
+- [x] Screen flow documented (`.momorph/SCREENFLOW.md`)
 
 ---
 
@@ -183,3 +222,4 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 - The language selector links to frame `721:4942` (Dropdown-ngon-ngu), which should be specified separately.
 - All text content is currently in Vietnamese. Internationalization infrastructure (i18n) should be set up to support both VN and EN.
 - The Google icon within the login button should be the official Google "G" logo for brand compliance.
+- This screen has **no user-input form fields** — authentication is entirely delegated to Google OAuth. Therefore, no client-side input validation is required. Server-side validation occurs at the OAuth callback endpoint (verify token, check email domain if restricted).
