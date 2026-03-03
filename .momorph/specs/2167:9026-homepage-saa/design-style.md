@@ -34,6 +34,8 @@
 
 ### Typography
 
+> **Color mapping**: Headings/titles use `--color-accent-gold` (#FFEA9E). Body text, nav links, labels use `--color-white` (#FFFFFF). See Component Style Details for per-element colors.
+
 | Token Name | Font Family | Size | Weight | Line Height | Letter Spacing |
 |------------|-------------|------|--------|-------------|----------------|
 | --text-hero-title | Montserrat | 57px | 700 | 64px | -0.25px |
@@ -159,7 +161,7 @@
 │  │  └────────────────────────────────────────────────────────────┘  ││
 │  │                                         gap: 120px               ││
 │  │  ┌────────────────────────────────────────────────────────────┐  ││
-│  │  │  B4_Content (1152px, px:120px, py:104px, radius:8px)       │  ││
+│  │  │  B4_Content (1152px, px:120, py:104, radius:8px, bg:rgba(255,255,255,0.05)) ││
 │  │  │  "Root Further" descriptive paragraph (24px, justified)    │  ││
 │  │  └────────────────────────────────────────────────────────────┘  ││
 │  │                                         gap: 120px               ││
@@ -225,7 +227,7 @@
 | height | 80px | `height: 80px` |
 | padding | 12px 144px | `padding: 12px 144px` |
 | background | rgba(16,20,23,0.80) | `background-color: rgba(16,20,23,0.80)` |
-| backdrop-filter | - | (semi-transparent header) |
+| backdrop-filter | blur(10px) | `backdrop-filter: blur(10px)` (frosted glass effect behind semi-transparent bg) |
 | display | flex | `display: flex` |
 | flex-direction | row | `flex-direction: row` |
 | align-items | center | `align-items: center` |
@@ -267,6 +269,7 @@
 | Normal | color: #FFFFFF, border-bottom: none |
 | Hover | background: rgba(255,234,158,0.10), color: #FFEA9E |
 | Selected | color: #FFEA9E, border-bottom: 1px solid #FFEA9E |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px |
 
 ---
 
@@ -356,6 +359,7 @@
 | backdrop-filter | blur(16.64px) | `backdrop-filter: blur(16.64px)` |
 | font-family | Digital Numbers | `font-family: 'Digital Numbers'` |
 | font-size | 49.15px | `font-size: 49.15px` |
+| color (digit) | #00101A | `color: var(--color-page-bg)` (dark on light gradient) |
 | gap (between pairs) | 14px | `gap: 14px` |
 | label font | Montserrat 24px/700 | `font: 700 24px/32px 'Montserrat'` |
 | group gap | 40px | `gap: 40px` (between Days/Hours/Minutes groups) |
@@ -383,6 +387,8 @@
 |-------|---------|
 | Normal | background: transparent, border: 1px solid #998C5F, color: #FFFFFF |
 | Hover | background: #FFEA9E, color: #00101A (dark text on gold) |
+| Active | background: #E8D48E, color: #00101A (slightly darker gold) |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px |
 
 ---
 
@@ -413,11 +419,20 @@
 | "Chi tiet" link (C2.x.4) | font | Montserrat 16px/500/24px, ls: 0.15px |
 | "Chi tiet" link | color | #FFEA9E |
 
-**Card Hover State:**
+**Card Interactive States:**
 
 | State | Changes |
 |-------|---------|
-| Hover | translateY(-4px), increased box-shadow glow |
+| Hover | translateY(-4px), box-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 0 12px #FAE287 |
+| Focus-within | outline: 2px solid #FFEA9E, outline-offset: 4px |
+
+**"Chi tiet" Link States:**
+
+| State | Changes |
+|-------|---------|
+| Normal | color: #FFEA9E |
+| Hover | text-decoration: underline |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px |
 
 ---
 
@@ -474,6 +489,13 @@
 | font | Montserrat 16px/700/24px | `font: 700 16px/24px 'Montserrat'` |
 | color | #FFEA9E | `color: var(--color-accent-gold)` |
 
+**States:**
+
+| State | Changes |
+|-------|---------|
+| Hover | background: rgba(255,234,158,0.20), border-color: #FFEA9E |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px |
+
 ---
 
 ### Widget Floating Button (6)
@@ -487,6 +509,13 @@
 | background | #FFEA9E | `background: var(--color-accent-gold)` |
 | box-shadow | 0 4px 4px rgba(0,0,0,0.25), 0 0 6px #FAE287 | `box-shadow: var(--shadow-gold-glow)` |
 | position | fixed | `position: fixed; bottom: 24px; right: 24px` |
+
+**States:**
+
+| State | Changes |
+|-------|---------|
+| Hover | transform: scale(1.05) |
+| Focus | outline: 2px solid #00101A, outline-offset: 2px |
 
 ---
 
@@ -507,6 +536,14 @@
 | Nav color | #FFFFFF |
 | Copyright font | Montserrat Alternates 16px/700/24px |
 | Copyright color | #FFFFFF |
+
+**Footer Nav Link States:**
+
+| State | Changes |
+|-------|---------|
+| Normal | color: #FFFFFF, background: transparent |
+| Hover | background: rgba(255,234,158,0.10), color: #FFEA9E |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px |
 
 ---
 
@@ -540,7 +577,8 @@ Page (bg: #00101A, 1512 x 4480px)
 │   │   │       └── Minutes (same)
 │   │   ├── B2_EventInfo (flex row, gap:60px)
 │   │   │   ├── Time: "18h30" (16px/700)
-│   │   │   └── Location: "Nha hat nghe thuat quan doi" (16px/700)
+│   │   │   ├── Location: "Nha hat nghe thuat quan doi" (16px/700)
+│   │   │   └── Livestream: "Tuong thuat truc tiep..." (16px/700)
 │   │   └── B3_CTA (flex row, gap:40px)
 │   │       ├── B3.1_AboutAwards (276x60px, px:24, py:16, radius:8px)
 │   │       └── B3.2_AboutKudos (276x60px, same layout)
@@ -590,6 +628,8 @@ Page (bg: #00101A, 1512 x 4480px)
 ---
 
 ## Responsive Specifications
+
+> **Note**: The Figma frame is designed at 1512px (desktop only). The responsive values below are **recommended** based on constitution Principle II (Responsive-First Design) and standard patterns. No mobile/tablet Figma frames were provided.
 
 ### Breakpoints
 

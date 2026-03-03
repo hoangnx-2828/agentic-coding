@@ -4,7 +4,7 @@
 **Frame Name**: `Homepage SAA`
 **File Key**: `9ypp4enmFmdK3YAFJLIu6C`
 **Created**: 2026-03-03
-**Status**: Draft
+**Status**: Reviewed
 
 ---
 
@@ -26,7 +26,7 @@ A visitor lands on the Homepage SAA and immediately understands the event theme,
 
 **Acceptance Scenarios**:
 
-1. **Given** the ceremony date is in the future, **When** a user visits the homepage, **Then** the hero section displays "ROOT FURTHER" title, "Coming soon" label, a countdown timer with DAYS/HOURS/MINUTES blocks showing zero-padded values, event time and venue information.
+1. **Given** the ceremony date is in the future, **When** a user visits the homepage, **Then** the hero section displays "ROOT FURTHER" title, "Coming soon" label, a countdown timer with DAYS/HOURS/MINUTES blocks showing zero-padded values, event time ("18h30"), venue ("Nha hat nghe thuat quan doi"), and livestream note ("Tuong thuat truc tiep tai Group Facebook Sun* Family").
 2. **Given** the countdown reaches 00:00:00, **When** the timer hits zero, **Then** the "Coming soon" label is hidden and the countdown displays 00/00/00.
 3. **Given** the user is on the homepage, **When** 1 minute passes, **Then** the countdown timer updates automatically to reflect the new remaining time.
 4. **Given** the ceremony date is configured via environment variable (ISO-8601 datetime), **When** the page loads, **Then** the countdown calculates the difference from the current time to the configured ceremony date.
@@ -47,6 +47,7 @@ A visitor explores the 6 award categories to understand the awards system and na
 2. **Given** the awards section is visible, **When** a user clicks an award card's image, title, or "Chi tiet" link, **Then** they are navigated to the Awards Information page with a URL hash (e.g., `#top-talent`) that auto-scrolls to the relevant award detail section.
 3. **Given** a user hovers over an award card, **When** the cursor enters the card area, **Then** the card elevates slightly with an enhanced golden glow effect.
 4. **Given** an award description exceeds 2 lines, **When** the card renders, **Then** the description is truncated with an ellipsis (...).
+5. **Given** an award card has no description from the data source, **When** the card renders, **Then** the description area is hidden and the card layout adjusts (title followed directly by "Chi tiet" link).
 
 ---
 
@@ -63,9 +64,10 @@ A user navigates between the three main sections of the application (About SAA 2
 1. **Given** a user is on the homepage, **When** they view the header, **Then** they see the logo, navigation links ("About SAA 2025", "Awards Information", "Sun* Kudos"), notification bell, language selector ("VN"), and profile avatar.
 2. **Given** the user is on "About SAA 2025" (homepage), **When** they view the header nav, **Then** "About SAA 2025" is highlighted in gold with an underline (selected state).
 3. **Given** a user hovers over a non-selected nav link, **When** the cursor enters the link area, **Then** the link background changes to gold at 10% opacity and text turns gold (hover state).
-4. **Given** a user clicks a selected nav link, **When** they are already on that page, **Then** the page scrolls to the top.
-5. **Given** a user clicks the logo in the header or footer, **When** the click is registered, **Then** the page navigates to the homepage (or scrolls to top if already on homepage).
-6. **Given** the footer is visible, **When** a user views it, **Then** they see the SAA logo, navigation links (About SAA 2025, Awards Information, Sun* Kudos, Tieu chuan chung), and copyright text.
+4. **Given** a user navigates via keyboard (Tab), **When** focus reaches a nav link, **Then** the link displays a visible focus indicator (outline or ring) meeting WCAG 2.1 AA requirements.
+5. **Given** a user clicks a selected nav link, **When** they are already on that page, **Then** the page scrolls to the top.
+6. **Given** a user clicks the logo in the header or footer, **When** the click is registered, **Then** the page navigates to the homepage (or scrolls to top if already on homepage).
+7. **Given** the footer is visible, **When** a user views it, **Then** they see the SAA logo, navigation links (About SAA 2025, Awards Information, Sun* Kudos, Tieu chuan chung), and copyright text "Ban quyen thuoc ve Sun* (c) 2025".
 
 ---
 
@@ -165,9 +167,13 @@ A user opens their profile menu from the header to access profile settings or si
 ### Edge Cases
 
 - What happens when the countdown target date is not configured? Display 00/00/00 with "Coming soon" hidden.
+- What happens when the countdown env var has an invalid/malformed value? Fall back to 00/00/00 display and log a warning; do not crash the page.
 - What happens when the user is not authenticated? Redirect to login page (existing auth middleware handles this).
 - What happens when the awards API fails to load? Show a loading skeleton or error state for the awards section while keeping the rest of the page functional.
+- What happens when the Kudos summary API fails? Show a fallback static Kudos section or hide the section gracefully.
+- What happens when an award card has no description? Hide the description element; show only image, title, and "Chi tiet" link.
 - What happens on extremely narrow viewports (< 320px)? Ensure no horizontal overflow; components stack vertically.
+- What happens when the user has no unread notifications? The bell icon displays without a badge dot.
 
 ---
 
@@ -180,7 +186,7 @@ A user opens their profile menu from the header to access profile settings or si
 | Header (A1) | Sticky navigation bar with logo, nav links, notification, language, profile | Click logo -> home, click links -> navigate, hover -> highlight |
 | Hero/Keyvisual (3.5) | Full-width background image with gradient overlay | Static background |
 | Countdown (B1) | Days/Hours/Minutes counter with digit cards | Auto-updates every minute |
-| Event Info (B2) | Time and venue display | Static display |
+| Event Info (B2) | Time, venue, and livestream note display | Static display |
 | CTA Buttons (B3) | "ABOUT AWARDS" and "ABOUT KUDOS" buttons | Click -> navigate, hover -> gold fill |
 | Content (B4) | "Root Further" descriptive paragraph | Static text |
 | Awards Header (C1) | Section header with title and description | Static display |
@@ -190,9 +196,25 @@ A user opens their profile menu from the header to access profile settings or si
 | Widget Button (6) | Floating action button (bottom-right) | Click -> open quick action menu |
 | Footer (7) | Logo, navigation links, copyright | Click links -> navigate |
 
+### State Management
+
+| State | Scope | Description |
+|-------|-------|-------------|
+| Countdown remaining time | Local (`"use client"`) | Days/hours/minutes from env var target date; updated every 60s via `setInterval` |
+| Countdown expired flag | Local (`"use client"`) | Boolean; hides "Coming soon" label when true |
+| Dropdown open states | Local (`"use client"`) | Boolean toggles for language, profile, notification, widget menus |
+| Awards data | Server Component | Award categories fetched server-side; can be static for MVP |
+| Unread notification count | Server Component | Fetched server-side; drives badge visibility |
+| Current user | Global (Auth context) | User profile and role from Supabase Auth session |
+| Current locale | Global (i18n context) | VN or EN; persisted via cookie or user preference |
+
+**Loading States**: Awards section shows 6 skeleton cards; Kudos shows skeleton block; notification badge hidden until fetched.
+
+**Error States**: Awards API failure shows error with retry; Kudos failure hides section gracefully.
+
 ### Navigation Flow
 
-- From: Login page (after authentication)
+- From: Login page (after authentication), Countdown-Prelaunch page
 - To:
   - Awards Information page (via header nav, CTA button, award card clicks)
   - Sun* Kudos page (via header nav, CTA button, Kudos "Chi tiet" button)
@@ -211,6 +233,8 @@ A user opens their profile menu from the header to access profile settings or si
 - Gold accent (#FFEA9E) for highlights, active states, and key text
 - Animations: Hover transitions on buttons (150-200ms ease), card hover elevation
 - Accessibility: WCAG AA compliance, 44x44px minimum touch targets, proper alt text on images
+- ARIA landmarks: `<header>` (banner), `<main>`, `<footer>` (contentinfo), `<nav>` for navigation regions
+- All interactive elements must be keyboard-accessible with visible focus indicators (see design-style.md for focus states)
 
 ---
 
@@ -243,7 +267,16 @@ A user opens their profile menu from the header to access profile settings or si
 
 ### Key Entities *(if feature involves data)*
 
-- **Award Category**: Represents one of the 6 award types (name, slug, description, thumbnail image). Used to render the award grid and generate detail page links.
+- **Award Category**: Represents one of the 6 award types (name, slug, description, thumbnail image). Used to render the award grid and generate detail page links. Static data for MVP:
+
+  | Name | Slug | Description |
+  |------|------|-------------|
+  | Top Talent | top-talent | Vinh danh top ca nhan xuat sac tren moi phuong dien |
+  | Top Project | top-project | Vinh danh top du an xuat sac nhat trong nam |
+  | Top Project Leader | top-project-leader | Vinh danh top truong du an xuat sac nhat |
+  | Best Manager | best-manager | Vinh danh top quan ly xuat sac nhat |
+  | Signature 2025 - Creator | signature-2025-creator | Vinh danh top ca nhan sang tao dot pha nhat |
+  | MVP (Most Valuable Person) | mvp | Vinh danh ca nhan co dong gop gia tri nhat |
 - **Event**: Ceremony event details (date/time, venue, livestream info). Used for countdown and event info display.
 - **Notification**: User notification with read/unread status. Used for badge display on bell icon.
 - **User**: Authenticated user profile with role (employee/admin). Used for profile dropdown options.
