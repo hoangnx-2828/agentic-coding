@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { TranslationKeys } from "@/types/i18n";
 
-export function HeroSection({ translations }: { translations: TranslationKeys }) {
+export function HeroSection({ translations, children }: { translations: TranslationKeys; children?: React.ReactNode }) {
   return (
     <div className="relative w-full h-screen overflow-hidden bg-[#00101A]">
       {/* Background Image */}
@@ -50,6 +50,7 @@ export function HeroSection({ translations }: { translations: TranslationKeys })
             <p className="max-w-[480px] font-montserrat text-base md:text-lg lg:text-xl font-bold leading-7 md:leading-9 lg:leading-10 tracking-[0.5px] text-white whitespace-pre-line">
               {translations.heroDescription}
             </p>
+            {children}
           </div>
         </div>
       </div>

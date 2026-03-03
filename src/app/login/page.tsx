@@ -45,14 +45,9 @@ export default async function LoginPage({
       </Header>
 
       <main>
-        <HeroSection translations={translations} />
-
-        {/* Login Button — positioned over the hero */}
-        <div className="absolute z-[3] px-4 md:px-12 lg:px-36 bottom-32 md:bottom-36 lg:bottom-40">
-          <div className="pl-0 md:pl-4">
-            <LoginButton translations={translations} />
-          </div>
-        </div>
+        <HeroSection translations={translations}>
+          <LoginButton translations={translations} />
+        </HeroSection>
       </main>
 
       <Footer translations={translations} />
