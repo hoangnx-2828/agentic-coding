@@ -111,6 +111,7 @@
 - [x] T028 [P] Add login button hover/active/focus transitions per design-style.md: transition-all 200ms ease-out, hover translateY(-1px) + shadow, active translateY(0), focus outline 2px solid #FFEA9E offset 2px | src/components/login/LoginButton.tsx
 - [x] T029 [P] Add language dropdown open/close animation: opacity + transform transition 200ms ease-out per design-style.md animations table | src/components/common/LanguageSelector.tsx
 - [x] T030 Perform final code cleanup: remove unused imports, verify TypeScript strict compliance, ensure no console.log in production code, verify all components follow PascalCase naming convention per constitution
+- [x] T031 Fix Footer font bug: load Montserrat Alternates via next/font/google in layout.tsx, add --font-montserrat-alternates CSS variable to @theme inline in globals.css, update Footer.tsx to use font-montserrat-alternates utility class instead of broken font-['Montserrat_Alternates'] arbitrary value | src/app/layout.tsx + src/app/globals.css + src/components/common/Footer.tsx
 
 ---
 

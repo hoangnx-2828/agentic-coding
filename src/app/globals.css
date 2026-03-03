@@ -13,6 +13,7 @@
 
 	/* Typography */
 	--font-montserrat: var(--font-montserrat);
+	--font-montserrat-alternates: var(--font-montserrat-alternates);
 
 	/* Spacing */
 	--spacing-header-px: 144px;
