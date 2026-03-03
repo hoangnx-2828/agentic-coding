@@ -8,7 +8,7 @@
 
 ## Summary
 
-Implement the Login screen for SAA 2025 — a full-bleed hero page with Google OAuth authentication via Supabase Auth, a language switcher (VN/EN via `?lang=` query param), and responsive layout. The page is the application entry point: unauthenticated users see the login UI; authenticated users are redirected to the dashboard. Implementation leverages the existing Supabase setup (`src/libs/supabase/`) and deploys on Cloudflare Workers.
+Implement the Login screen for SAA 2025 — a full-bleed hero page with Google OAuth authentication via Supabase Auth, a language switcher (VN/EN via `?lang=` query param), and responsive layout. The page is the application entry point: unauthenticated users see the login UI; authenticated users are redirected to their intended page (or home `/` by default). Implementation leverages the existing Supabase setup (`src/libs/supabase/`) and deploys on Cloudflare Workers.
 
 ---
 
@@ -63,7 +63,7 @@ Implement the Login screen for SAA 2025 — a full-bleed hero page with Google O
   1. User clicks "LOGIN With Google" → client calls `supabase.auth.signInWithOAuth({ provider: 'google' })` with `redirectTo` pointing to `/auth/callback`
   2. Google OAuth consent screen → callback to `/auth/callback`
   3. Route handler at `/auth/callback` exchanges code for session via `supabase.auth.exchangeCodeForSession(code)`
-  4. Session cookie set → redirect to dashboard (or `?redirect=` URL)
+  4. Session cookie set → redirect to `?redirect=` URL (or home `/` by default)
 - **Middleware**: Existing `src/libs/supabase/middleware.ts` handles session refresh. Add root `middleware.ts` to protect routes and redirect authenticated users from `/login`.
 
 ### Integration Points
@@ -181,7 +181,7 @@ src/
 
 1. Create root `middleware.ts`:
    - Call Supabase session refresh (using existing `src/libs/supabase/middleware.ts`)
-   - Check auth status: redirect authenticated users from `/login` to `/dashboard`
+   - Check auth status: redirect authenticated users from `/login` to `?redirect=` URL or home `/`
    - Redirect unauthenticated users from protected routes to `/login`
 2. Create `/auth/callback/route.ts`:
    - Exchange OAuth code for session
@@ -231,7 +231,7 @@ src/
    - Server Component
    - Read `searchParams.lang` for i18n (default: `vi`)
    - Read `searchParams.error` for error display
-   - Check session: if authenticated, redirect to dashboard
+   - Check session: if authenticated, redirect to home `/`
    - Compose: Header + HeroSection + LoginButton + Footer
    - Set metadata: `title: "SAA 2025 Login"`
 2. Update `src/app/page.tsx`:
@@ -294,8 +294,8 @@ src/
 1. **Happy Path**
    - [x] Login page renders all components (header, hero, button, footer)
    - [x] Click "LOGIN With Google" initiates OAuth redirect
-   - [x] OAuth callback successfully creates session and redirects to dashboard
-   - [x] Authenticated user visiting `/login` is redirected to dashboard
+   - [x] OAuth callback successfully creates session and redirects to home `/` (or `?redirect=` URL)
+   - [x] Authenticated user visiting `/login` is redirected to home `/`
    - [x] Language selector switches between VN and EN
 
 2. **Error Handling**
@@ -304,7 +304,7 @@ src/
    - [x] "Try again" button clears error and allows retry
 
 3. **Edge Cases**
-   - [x] Deep link redirect: `/login?redirect=/dashboard/profile` → after login, goes to `/dashboard/profile`
+   - [x] Deep link redirect: `/login?redirect=/events/123` → after login, goes to `/events/123`
    - [x] Invalid `?lang=` value defaults to Vietnamese
    - [x] Double-click prevention: button disabled while loading
 

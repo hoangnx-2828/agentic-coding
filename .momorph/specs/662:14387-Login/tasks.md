@@ -38,8 +38,8 @@
 - [x] T007 [P] Create Vietnamese translation dictionary with all Login screen strings (hero text, button labels, footer, errors) | src/libs/i18n/vi.json
 - [x] T008 [P] Create English translation dictionary with all Login screen strings matching vi.json keys | src/libs/i18n/en.json
 - [x] T009 Create getTranslations(lang: string) helper: import dictionaries, validate lang param, fallback to "vi" for invalid values, return typed dictionary | src/libs/i18n/index.ts
-- [x] T010 [P] Create OAuth callback route handler: extract code from searchParams, call supabase.auth.exchangeCodeForSession(code), read ?redirect= param for deep link support, redirect to dashboard (or redirect URL) on success, redirect to /login?error=... on failure | src/app/auth/callback/route.ts
-- [x] T011 Create root middleware: call existing supabase middleware for session refresh, redirect authenticated users from /login to /dashboard, redirect unauthenticated users from protected routes to /login (preserve original URL in ?redirect= param) | src/middleware.ts
+- [x] T010 [P] Create OAuth callback route handler: extract code from searchParams, call supabase.auth.exchangeCodeForSession(code), read ?redirect= param for deep link support, redirect to ?redirect= URL (or home `/` by default) on success, redirect to /login?error=... on failure | src/app/auth/callback/route.ts
+- [x] T011 Create root middleware: call existing supabase middleware for session refresh, redirect authenticated users from /login to ?redirect= URL or home `/`, redirect unauthenticated users from protected routes to /login (preserve original URL in ?redirect= param) | src/middleware.ts
 
 **Checkpoint**: Foundation ready — i18n + auth infrastructure complete. User story implementation can now begin.
 
@@ -47,9 +47,9 @@
 
 ## Phase 3: User Story 1 — Login with Google (Priority: P1) MVP
 
-**Goal**: A visitor can authenticate via Google OAuth and be redirected to the dashboard. The login page renders with full visual design (hero, header, footer) and a working "LOGIN With Google" button.
+**Goal**: A visitor can authenticate via Google OAuth and be redirected to the intended page (or home `/` by default). The login page renders with full visual design (hero, header, footer) and a working "LOGIN With Google" button.
 
-**Independent Test**: Navigate to /login → see the login page with all visual elements → click "LOGIN With Google" → complete Google OAuth consent → verify redirect to /dashboard with active session. Also: visit /login while authenticated → auto-redirect to /dashboard.
+**Independent Test**: Navigate to /login → see the login page with all visual elements → click "LOGIN With Google" → complete Google OAuth consent → verify redirect to home `/` with active session. Also: visit /login while authenticated → auto-redirect to home `/`.
 
 ### UI Components (US1)
 
@@ -61,7 +61,7 @@
 
 ### Page Assembly (US1)
 
-- [x] T017 [US1] Create Login page server component: check session via createClient() — redirect to /dashboard if authenticated, read searchParams.lang (default "vi") and searchParams.error, call getTranslations(lang), compose Header + HeroSection + LoginButton + Footer, set page metadata (title: "SAA 2025 Login"), add visually-hidden h1 "SAA 2025 Login", full-screen layout with relative positioning | src/app/login/page.tsx
+- [x] T017 [US1] Create Login page server component: check session via createClient() — redirect to home `/` if authenticated, read searchParams.lang (default "vi") and searchParams.error, call getTranslations(lang), compose Header + HeroSection + LoginButton + Footer, set page metadata (title: "SAA 2025 Login"), add visually-hidden h1 "SAA 2025 Login", full-screen layout with relative positioning | src/app/login/page.tsx
 - [x] T018 [US1] Update root page to redirect to /login using Next.js redirect() | src/app/page.tsx
 
 **Checkpoint**: User Story 1 complete — Google OAuth login works end-to-end with full visual design. This is the MVP.
@@ -112,6 +112,7 @@
 - [x] T029 [P] Add language dropdown open/close animation: opacity + transform transition 200ms ease-out per design-style.md animations table | src/components/common/LanguageSelector.tsx
 - [x] T030 Perform final code cleanup: remove unused imports, verify TypeScript strict compliance, ensure no console.log in production code, verify all components follow PascalCase naming convention per constitution
 - [x] T031 Fix Footer font bug: load Montserrat Alternates via next/font/google in layout.tsx, add --font-montserrat-alternates CSS variable to @theme inline in globals.css, update Footer.tsx to use font-montserrat-alternates utility class instead of broken font-['Montserrat_Alternates'] arbitrary value | src/app/layout.tsx + src/app/globals.css + src/components/common/Footer.tsx
+- [x] T032 Fix post-login redirect bug: change default redirect from /dashboard to home `/`. Middleware now reads `?redirect=` param from /login URL for authenticated users. Auth callback defaults to `/` instead of `/dashboard`. Login page redirects authenticated users to `/`. Root page (`/`) now checks auth — only redirects to /login for unauthenticated users, shows placeholder content for authenticated users. | src/middleware.ts + src/app/auth/callback/route.ts + src/app/login/page.tsx + src/app/page.tsx
 
 ---
 

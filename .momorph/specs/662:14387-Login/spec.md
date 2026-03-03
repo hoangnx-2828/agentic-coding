@@ -28,9 +28,9 @@ A visitor arrives at the SAA 2025 application and needs to authenticate using th
 
 1. **Given** the user is not authenticated, **When** they visit the application root URL, **Then** the Login screen is displayed with the "LOGIN With Google" button visible.
 2. **Given** the user is on the Login screen, **When** they click the "LOGIN With Google" button, **Then** the Google OAuth consent screen is opened.
-3. **Given** the user completes Google OAuth successfully, **When** the callback is processed, **Then** the user is redirected to the main application dashboard and a session is created.
+3. **Given** the user completes Google OAuth successfully, **When** the callback is processed, **Then** the user is redirected to the intended page (or home `/` by default) and a session is created.
 4. **Given** the user denies Google OAuth consent or an error occurs, **When** the callback is processed, **Then** the user is returned to the Login screen with the error message "Account not authorized" (or relevant error for other failure types).
-5. **Given** the user is already authenticated, **When** they visit the login URL, **Then** they are automatically redirected to the main application dashboard.
+5. **Given** the user is already authenticated, **When** they visit the login URL, **Then** they are automatically redirected to the intended page (or home `/` by default).
 
 ---
 
@@ -72,8 +72,8 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 - What happens when JavaScript is disabled? The page should render server-side with the login button still functional (SSR).
 - What happens on very slow connections? The login button should show a loading state to prevent double-clicks.
 - What happens if the browser blocks the OAuth popup? Display a message instructing the user to allow popups and provide a direct link fallback.
-- What happens when the user navigates back after OAuth redirect? Redirect back to login if session was not created, or to dashboard if session exists.
-- What happens when the user arrives via a deep link (e.g., `/dashboard/profile`)? Preserve the original URL and redirect there after successful login instead of the default dashboard.
+- What happens when the user navigates back after OAuth redirect? Redirect back to login if session was not created, or to home `/` if session exists.
+- What happens when the user arrives via a deep link (e.g., `/dashboard/profile`)? Preserve the original URL via `?redirect=` param and redirect there after successful login instead of the default home `/`.
 
 ---
 
@@ -97,7 +97,7 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 ### Navigation Flow
 
 - **From**: Direct URL access or redirect from any protected route
-- **To**: Main application dashboard (after successful login)
+- **To**: Original page (via `?redirect=` param) or home `/` by default (after successful login)
 - **Triggers**:
   - Click "LOGIN With Google" → Google OAuth flow → Dashboard
   - Click Language Selector → Language dropdown overlay
@@ -124,7 +124,7 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 ### Functional Requirements
 
 - **FR-001**: System MUST provide Google OAuth login as the primary authentication method. Any valid Google account is allowed (no domain restriction).
-- **FR-002**: System MUST redirect authenticated users away from the login page to the dashboard.
+- **FR-002**: System MUST redirect authenticated users away from the login page to the original page they were trying to access (via `?redirect=` param), or to home `/` by default.
 - **FR-003**: System MUST create and persist a user session upon successful Google OAuth callback.
 - **FR-004**: System MUST display a specific error message when authentication fails: "Account not authorized" for unauthorized accounts, and appropriate messages for other failure types (network error, OAuth denied, etc.).
 - **FR-005**: System MUST support language switching between Vietnamese and English.
@@ -172,7 +172,7 @@ A visitor sees the SAA 2025 branding and event messaging before logging in, whic
 | Page loading | Server-rendered HTML appears immediately (SSR); background image uses `priority` for fast LCP |
 | OAuth in progress | Login button shows spinner icon, text changes to "Logging in...", button is disabled |
 | OAuth error | Error toast/banner appears below header with message and "Try again" action |
-| OAuth success | Brief redirect (no visible state — immediate navigation to dashboard or redirect URL) |
+| OAuth success | Brief redirect (no visible state — immediate navigation to `?redirect=` URL or home `/`) |
 
 ---
 
