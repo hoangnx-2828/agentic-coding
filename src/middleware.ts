@@ -12,10 +12,11 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Authenticated user visiting /login → redirect to dashboard
+  // Authenticated user visiting /login → redirect to intended page or home
   if (user && pathname === "/login") {
     const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
+    url.pathname = request.nextUrl.searchParams.get("redirect") || "/";
+    url.searchParams.delete("redirect");
     return NextResponse.redirect(url);
   }
 
