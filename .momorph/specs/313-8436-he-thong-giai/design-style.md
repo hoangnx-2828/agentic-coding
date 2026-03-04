@@ -98,9 +98,10 @@ No box-shadows used in this frame. Elevation is achieved through color contrast 
 | Property | Value | Notes |
 |----------|-------|-------|
 | display | flex row | Horizontal layout |
-| gap | ~120px | Space between menu and cards (implied) |
+| gap | 80px | Space between menu and cards (Figma itemSpacing) |
 | left column | 178px | Menu list width |
 | right column | 853px | Award cards width |
+| justify-content | - | Parent width 1152px; 178+80+853=1111px — remaining 41px distributed by alignment |
 
 ### Layout Structure (ASCII)
 
@@ -191,6 +192,16 @@ No box-shadows used in this frame. Elevation is achieved through color contrast 
 ---
 
 ## Component Style Details
+
+### Cover Gradient Overlay
+
+| Property | Value | CSS |
+|----------|-------|-----|
+| **Node ID** | 313:8439 | - |
+| width | 1440px | `width: 100%` |
+| height | 627px | `height: 627px` |
+| background | linear-gradient(0deg, #00101A -4.23%, rgba(0, 19, 32, 0.00) 52.79%) | `background: linear-gradient(to top, #00101A -4.23%, transparent 52.79%)` |
+| position | - | `position: absolute; top: 0` (overlays keyvisual area) |
 
 ### Header Bar
 
@@ -439,7 +450,8 @@ Applies to D.2 (Top Project), D.4 (Best Manager), D.6 (MVP).
 |----------|-------|-----|
 | **Node ID** | 313:8498 | - |
 | layout | flex row | `display: flex; align-items: center; gap: 8px` |
-| text | "Hoac" 14px #2E3940 | `font: 700 14px 'Montserrat'; color: var(--color-separator)` |
+| text | "Hoặc" 14px #2E3940 | `font: 700 14px 'Montserrat'; color: var(--color-separator)` |
+| **a11y note** | Contrast ~1.5:1 vs #00101A (fails WCAG AA) | Decorative; use `aria-hidden="true"` + visually-hidden alt |
 | line | 434px x 1px #2E3940 | `flex: 1; height: 1px; background: var(--color-separator)` |
 
 ### Sun* Kudos Block
@@ -521,13 +533,13 @@ Applies to D.2 (Top Project), D.4 (Best Manager), D.6 (MVP).
 
 ```
 Screen (bg: #00101A, w: 1440px)
-├── Cover (w: 1440, h: 627, gradient: linear-gradient(0deg, #00101A...))
+├── Cover (w: 1440, h: 627, gradient: linear-gradient(to top, #00101A → transparent), absolute)
 ├── Header (w: 1440, h: 80, bg: rgba(16,20,23,0.80), p: 12px 144px, sticky top)
 │   ├── Logo (w: 52, h: 48)
 │   ├── NavButtons (flex, gap: 24px)
-│   │   ├── Button "Awards Information" (p: 16px, text: 16px/700, color: white)
+│   │   ├── Button "About SAA 2025" (p: 16px, text: 16px/700, color: white)
 │   │   ├── Button "Hệ thống giải thưởng" (active, color: #FFEA9E)
-│   │   └── Button "Timeline" (p: 16px, text: 14px/700, color: white)
+│   │   └── Button "Sun* Kudos" (p: 16px, text: 14px/700, color: white)
 │   └── Actions (flex, gap: 16px)
 │       ├── Language (w: 108, h: 56, flag + "VN" + dropdown)
 │       ├── Notification (w: 40, h: 40, bell icon + red dot badge)
