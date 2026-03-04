@@ -63,7 +63,7 @@ A Sunner uses the shared header to navigate between the main SAA 2025 pages (Abo
 
 **Acceptance Scenarios**:
 
-1. **Given** the page is loaded, **When** the header renders, **Then** it shows: Logo, "About SAA 2025" link, "Hệ thống giải thưởng" link (active/gold), "Sun* Kudos" link, Language selector (VN flag), Notification bell (with badge), and Profile icon.
+1. **Given** the page is loaded, **When** the header renders, **Then** it shows: Logo, "About SAA 2025" link, "Award Information" link (active/gold, with underline indicator), "Sun* Kudos" link, Notification bell (with badge), Language selector (VN flag), and Profile icon.
 2. **Given** the header, **When** the user clicks "About SAA 2025", **Then** they navigate to the About SAA page.
 3. **Given** the header, **When** the user scrolls down the page, **Then** the header remains sticky at the top.
 
@@ -79,7 +79,7 @@ A Sunner learns about the Sun* Kudos recognition program through the promotional
 
 **Acceptance Scenarios**:
 
-1. **Given** the user scrolls past all award cards, **When** the Sun* Kudos section appears, **Then** it displays: "Phong trào ghi nhận" label, "Sun* Kudos" title (large, gold), description text about the recognition program, and a "Chi tiết" CTA button.
+1. **Given** the user scrolls past all award cards, **When** the Sun* Kudos section appears, **Then** it displays: "Phong trào ghi nhận" label, "Sun* Kudos" title (large, gold), "ĐIỂM MỚI CỦA SAA 2025" sub-heading, description text about the recognition program, and a "Chi tiết" CTA button with arrow icon.
 2. **Given** the Kudos section is visible, **When** the user clicks "Chi tiết", **Then** they navigate to the Sun* Kudos detail page.
 
 ---
@@ -130,8 +130,8 @@ A Sunner sees the campaign branding through the hero banner and Root Further log
 | Quantity Stat | "Số lượng giải thưởng:" label + number + unit | Static display |
 | Value Stat | "Giá trị giải thưởng:" label + VND amount + note | Static display |
 | "Hoặc" Separator | Divider between dual prize values (Signature 2025 only) | Static display |
-| Sun* Kudos Block | Promotional section with title, description, CTA | Click "Chi tiết" button |
-| Footer | Logo, nav links ("About SAA 2025", "Hệ thống giải thưởng", "Sun* Kudos", "Tiêu chuẩn chung"), copyright text | Click nav links |
+| Sun* Kudos Block | Promotional section with label ("Phong trào ghi nhận"), title ("Sun* Kudos"), sub-heading ("ĐIỂM MỚI CỦA SAA 2025"), description, CTA | Click "Chi tiết" button |
+| Footer | Logo, nav links ("About SAA 2025", "Award Information", "Sun* Kudos", "Tiêu chuẩn chung"), copyright text | Click nav links |
 
 ### Navigation Flow
 

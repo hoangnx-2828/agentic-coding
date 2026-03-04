@@ -116,7 +116,7 @@ No box-shadows used in this frame. Elevation is achieved through color contrast 
 |  +------------------------------------------------------------------+|
 |  | [313:8440] Header (w:1440, h:80, p:12px 144px)                  ||
 |  | +---+ +----------------------------------+ +---+ +---+ +---+     ||
-|  | |LOG| |NavBtn|NavBtn(active)|NavBtn      | |LNG| |NTF| |USR|     ||
+|  | |LOG| |NavBtn|NavBtn(active)|NavBtn      | |NTF| |LNG| |USR|     ||
 |  | +---+ +----------------------------------+ +---+ +---+ +---+     ||
 |  +------------------------------------------------------------------+|
 |                                                                      |
@@ -228,8 +228,9 @@ No box-shadows used in this frame. Elevation is achieved through color contrast 
 | State | Changes |
 |-------|---------|
 | Default | color: #FFFFFF, background: transparent |
-| Active | color: #FFEA9E |
+| Active | color: #FFEA9E, border-bottom: 2px solid #FFEA9E (underline indicator) |
 | Hover | color: #FFEA9E (predicted) |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px (predicted) |
 
 ### Header Nav Button (Inactive)
 
@@ -299,7 +300,9 @@ No box-shadows used in this frame. Elevation is achieved through color contrast 
 |----------|-------|-----|
 | **Node ID** | 313:8460 | - |
 | padding | 16px | `padding: 16px` |
+| border-radius | 4px | `border-radius: 4px` |
 | background | rgba(255, 234, 158, 0.10) | `background: var(--color-primary-gold-10)` |
+| border-bottom | 2px solid #FFEA9E | `border-bottom: 2px solid var(--color-primary-gold)` |
 | font | Montserrat 14px/20px 700 | `font: 700 14px/20px 'Montserrat'` |
 | color | #FFEA9E | `color: var(--color-primary-gold)` |
 | gap | 4px | `gap: 4px` (icon + text) |
@@ -308,9 +311,10 @@ No box-shadows used in this frame. Elevation is achieved through color contrast 
 **States:**
 | State | Changes |
 |-------|---------|
-| Default | background: transparent, color: #FFFFFF |
-| Active | background: rgba(255,234,158,0.10), color: #FFEA9E |
+| Default | background: transparent, color: #FFFFFF, border-bottom: none |
+| Active | background: rgba(255,234,158,0.10), color: #FFEA9E, border-bottom: 2px solid #FFEA9E |
 | Hover | background: rgba(255,234,158,0.10) (predicted) |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px (predicted) |
 
 ### Menu Item (Inactive)
 
@@ -472,7 +476,7 @@ Applies to D.2 (Top Project), D.4 (Best Manager), D.6 (MVP).
 | width | 470px | `width: 470px` |
 | gap | 32px | `gap: 32px` |
 
-#### Kudos Label
+#### Kudos Label ("Phong trào ghi nhận")
 
 | Property | Value | CSS |
 |----------|-------|-----|
@@ -480,13 +484,21 @@ Applies to D.2 (Top Project), D.4 (Best Manager), D.6 (MVP).
 | font | Montserrat 24px/32px 700 | `font: 700 24px/32px 'Montserrat'` |
 | color | #FFFFFF | `color: white` |
 
-#### Kudos Title
+#### Kudos Title ("Sun* Kudos")
 
 | Property | Value | CSS |
 |----------|-------|-----|
 | **Node ID** | I335:12023;313:8422 | - |
 | font | Montserrat 57px/64px 700 | `font: 700 57px/64px 'Montserrat'` |
 | color | #FFEA9E | `color: var(--color-primary-gold)` |
+
+#### Kudos Sub-heading ("ĐIỂM MỚI CỦA SAA 2025")
+
+| Property | Value | CSS |
+|----------|-------|-----|
+| font | Montserrat 16px/24px 700 | `font: 700 16px/24px 'Montserrat'` |
+| color | #FFFFFF | `color: white` |
+| text-transform | uppercase | `text-transform: uppercase` |
 
 #### Kudos CTA Button
 
@@ -507,6 +519,7 @@ Applies to D.2 (Top Project), D.4 (Best Manager), D.6 (MVP).
 |-------|---------|
 | Default | background: #FFEA9E, color: #00101A |
 | Hover | opacity: 0.9 or background: #FFE080 (predicted) |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px (predicted) |
 
 #### Kudos Watermark
 
@@ -538,11 +551,11 @@ Screen (bg: #00101A, w: 1440px)
 │   ├── Logo (w: 52, h: 48)
 │   ├── NavButtons (flex, gap: 24px)
 │   │   ├── Button "About SAA 2025" (p: 16px, text: 16px/700, color: white)
-│   │   ├── Button "Hệ thống giải thưởng" (active, color: #FFEA9E)
-│   │   └── Button "Sun* Kudos" (p: 16px, text: 14px/700, color: white)
+│   │   ├── Button "Award Information" (active, color: #FFEA9E, underline indicator)
+│   │   └── Button "Sun* Kudos" (p: 16px, text: 16px/700, color: white)
 │   └── Actions (flex, gap: 16px)
-│       ├── Language (w: 108, h: 56, flag + "VN" + dropdown)
 │       ├── Notification (w: 40, h: 40, bell icon + red dot badge)
+│       ├── Language (w: 108, h: 56, flag + "VN" + dropdown)
 │       └── Profile (w: 40, h: 40, border: 1px solid #998C5F)
 │
 ├── Keyvisual (w: 1440, h: 547, bg: image cover)
@@ -557,7 +570,7 @@ Screen (bg: #00101A, w: 1440px)
 │   │
 │   ├── Awards Section (flex-row)
 │   │   ├── Menu (w: 178, sticky, gap: 16px)
-│   │   │   ├── "Top Talent" (active: bg gold/10%, color: #FFEA9E, icon: Target)
+│   │   │   ├── "Top Talent" (active: bg gold/10%, color: #FFEA9E, icon: Target, border-bottom: gold)
 │   │   │   ├── "Top Project" (inactive: color: white, r: 4px)
 │   │   │   ├── "Top Project Leader" (inactive, multiline)
 │   │   │   ├── "Best Manager" (inactive)
@@ -585,6 +598,7 @@ Screen (bg: #00101A, w: 1440px)
 │       ├── Content (w: 470, gap: 32px)
 │       │   ├── "Phong trào ghi nhận" (24px white)
 │       │   ├── "Sun* Kudos" (57px gold)
+│       │   ├── "ĐIỂM MỚI CỦA SAA 2025" (16px white, uppercase)
 │       │   ├── Description (16px white)
 │       │   └── [Chi tiết →] button (bg: #FFEA9E, text: #00101A)
 │       ├── Illustration (w: 272, h: 219)
