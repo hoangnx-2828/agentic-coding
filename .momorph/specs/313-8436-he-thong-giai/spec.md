@@ -106,6 +106,10 @@ A Sunner sees the campaign branding through the hero banner and Root Further log
 - What happens on very small screens where the two-column layout doesn't fit? Collapse menu to horizontal tabs or hide, stack cards vertically.
 - What happens when the user navigates directly via URL hash to a non-existent award ID? Scroll to the top of the awards section.
 - What happens when the page is accessed without authentication? Redirect to login page.
+- What happens while the awards API is loading? Show skeleton placeholders for the award cards and menu items.
+- What happens if the API returns fewer than 6 awards? Render only the returned awards; menu items should match the returned set.
+- What happens when the user switches language while on this page? Reload award data in the new language; maintain current scroll position.
+- What happens if the user scrolls quickly through all sections? Scroll-spy should debounce and settle on the final visible section.
 
 ---
 
@@ -127,7 +131,7 @@ A Sunner sees the campaign branding through the hero banner and Root Further log
 | Value Stat | "Giá trị giải thưởng:" label + VND amount + note | Static display |
 | "Hoặc" Separator | Divider between dual prize values (Signature 2025 only) | Static display |
 | Sun* Kudos Block | Promotional section with title, description, CTA | Click "Chi tiết" button |
-| Footer | Logo, nav links, copyright | Click nav links |
+| Footer | Logo, nav links ("About SAA 2025", "Hệ thống giải thưởng", "Sun* Kudos", "Tiêu chuẩn chung"), copyright text | Click nav links |
 
 ### Navigation Flow
 
@@ -141,8 +145,20 @@ A Sunner sees the campaign branding through the hero banner and Root Further log
 - **Theme**: Dark (background #00101A, gold accents #FFEA9E, white text)
 - **Responsive breakpoints**: Mobile (<768px), Tablet (768-1023px), Desktop (>=1024px)
 - **Animations/Transitions**: Smooth scroll on menu click (300ms), menu item state transitions (150ms), sticky header/menu
-- **Accessibility**: WCAG AA compliance, sufficient contrast ratios on dark background, keyboard navigation for menu items, alt text for all award images
+- **Accessibility**: See detailed requirements below
 - **See**: `design-style.md` for complete visual specifications
+
+### Accessibility Requirements
+
+- **WCAG AA compliance**: All text must meet 4.5:1 contrast ratio against #00101A background (gold #FFEA9E = 11.2:1, white #FFF = 18.1:1 — both pass)
+- **Keyboard navigation**: Left menu items must be focusable via Tab key and activatable via Enter/Space
+- **Focus indicators**: Visible focus ring on all interactive elements (menu items, header nav, CTA button)
+- **ARIA roles**: Menu list should use `role="navigation"` with `aria-label="Award categories"`; each menu item should use `aria-current="true"` when active
+- **Scroll behavior**: When a menu item is activated via keyboard, scroll to the target section and move focus to the section heading
+- **Skip link**: Provide a "Skip to content" link that bypasses the header
+- **Images**: All award images must have descriptive `alt` text (e.g., "Top Talent award illustration")
+- **Landmarks**: Use semantic HTML landmarks (`<header>`, `<nav>`, `<main>`, `<footer>`)
+- **Note**: "Hoặc" (Or) separator text uses color #2E3940 on #00101A background (~1.5:1 ratio, fails WCAG). This is decorative — the dual values above/below provide sufficient context. Consider adding `aria-hidden="true"` and using a visually-hidden "or" label for screen readers
 
 ---
 
@@ -182,6 +198,44 @@ A Sunner sees the campaign branding through the hero banner and Root Further log
 | Best Manager | 01 | Cá nhân (Individual) | 10.000.000 VNĐ / giải |
 | Signature 2025 - Creator | 01 | Cá nhân hoặc Tập thể | 5.000.000 VNĐ (cá nhân) / 8.000.000 VNĐ (tập thể) |
 | MVP | 01 | Cá nhân (Individual) | 15.000.000 VNĐ / giải |
+
+---
+
+## State Management
+
+### Local Component State
+
+| State | Type | Initial Value | Updated By |
+|-------|------|---------------|------------|
+| activeMenuIndex | number | 0 (or from URL hash) | Scroll-spy (Intersection Observer), menu click |
+| isLoading | boolean | true | API response |
+| error | Error \| null | null | API failure |
+| awards | Award[] | [] | API response |
+| scrollPositions | Map<string, number> | {} | Calculated on mount |
+
+### Global State (Shared)
+
+| State | Store | Used For |
+|-------|-------|----------|
+| user | Auth Store | Header profile display, auth check |
+| token | Auth Store | API authorization header |
+| language | Settings Store | i18n, API locale parameter |
+| unreadCount | Notification Store | Header notification badge |
+
+### Loading States
+
+| State | UI Behavior |
+|-------|-------------|
+| Initial load | Skeleton placeholders for menu (6 items) and cards (first 2 visible). Header and keyvisual render immediately (static). |
+| Award images | Lazy-loaded with blur placeholder or shimmer effect |
+| API error | Error message with retry button in the awards section. Header, keyvisual, and footer still visible. |
+| Empty data | "No awards available" message (unlikely but handled) |
+
+### Cache Strategy
+
+- Awards data is campaign-static — cache aggressively (SWR with long stale time or static generation)
+- User/notification data — standard SWR with short stale time
+- Images — browser cache with immutable headers (campaign assets don't change)
 
 ---
 
