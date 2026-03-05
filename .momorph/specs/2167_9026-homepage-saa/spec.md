@@ -289,7 +289,7 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 | C2.3 | TopProjectLeader | `2167:9077` | Top Project Leader賞カード |
 | C2.4 | BestManager | `2167:9079` | Best Manager賞カード |
 | C2.5 | Signature2025 | `2167:9080` | Signature 2025 - Creator賞カード |
-| C2.6 | MVP | `2167:9081` | MVP賞カード |
+| C2.6 | MVP | `2167:9081` | MVP (Most Valuable Person) 賞カード |
 | **D: Sun* Kudos** | | | |
 | D1 | KudosSection | `3390:10349` | Sun* Kudos紹介セクション（1224x500px） |
 | D2 | KudosContent | `I3390:10349;313:8419` | Kudosコンテンツブロック（457x408px、左配置） |
@@ -311,9 +311,11 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 
 | ブレークポイント | 賞グリッド | ナビゲーション | カウントダウン |
 |---|---|---|---|
-| Desktop (≥1024px) | 3列 | 水平ナビ | フル表示 |
-| Tablet (768px〜1023px) | 2列 | 水平ナビ（縮小） | 縮小 |
-| Mobile (< 768px) | 2列 | ハンバーガーメニュー | 縮小 |
+| Desktop (> 1024px) | 3列 | 水平ナビ | フル表示 |
+| Tablet (640px〜1024px) | 2列 | 水平ナビ（縮小） | 縮小 |
+| Mobile (< 640px) | 2列 | ハンバーガーメニュー | 縮小 |
+
+※ブレークポイントはプロジェクトConstitutionに準拠（Tailwind CSS: `sm:640px`, `md:768px`, `lg:1024px`）
 
 ### 3.4 アクセシビリティ要件
 
@@ -346,6 +348,7 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 | awards[].detailUrl | string | 遷移先URL（`/awards-information#{slug}`で構築） | 計算値 |
 | kudosTitle | string | Kudosセクションタイトル | 静的「Sun* Kudos」 |
 | kudosSubtitle | string | Kudosサブタイトル | 静的「Phong trào ghi nhận」 |
+| kudosBadge | string | Kudos新機能バッジテキスト | 静的「ĐIỂM MỚI CỦA SAA 2025」 |
 | kudosDescription | string | Kudos活動の説明文 | 静的 |
 | kudosImage | string | Kudosセクション右側画像URL | 静的 |
 | hasUnreadNotifications | boolean | 未読通知の有無 | API |

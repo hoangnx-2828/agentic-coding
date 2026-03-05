@@ -36,7 +36,7 @@ Homepage SAA は Sun* Annual Awards 2025 のメインランディングページ
 | A | A1 | Header | ナビゲーション | ロゴ、メニューリンク、通知、言語切替、アカウント |
 | B (Hero) | 3.5 | Keyvisual | ヒーローセクション | ROOT FURTHER バナー、カウントダウン、CTAボタン |
 | B1 | B1 | Countdown time | カウントダウン | DAYS / HOURS / MINUTES の3ブロック |
-| B2 | B2 | イベント情報 | 情報ブロック | 時間: 18h30、会場: Nha hat nghe thuat quan doi |
+| B2 | B2 | イベント情報 | 情報ブロック | 日時: 26/12/2025、会場: Âu Cơ Art Center |
 | B3 | B3 | CTA ボタン | ボタングループ | ABOUT AWARDS / ABOUT KUDOS |
 | B4 | B4 | Content | 情報ブロック | 「Root Further」の説明テキスト |
 | C | C1, C2 | 賞セクション | カードグリッド | 6つの賞カテゴリのカード一覧 |
@@ -67,7 +67,7 @@ Homepage SAA は Sun* Annual Awards 2025 のメインランディングページ
 | B1.3.1 | Days | カウントダウンタイル | 残り日数（2桁ゼロパディング） |
 | B1.3.2 | Hours | カウントダウンタイル | 残り時間（2桁ゼロパディング） |
 | B1.3.3 | Minutes | カウントダウンタイル | 残り分数（2桁ゼロパディング） |
-| B2 | イベント情報 | 情報ブロック | 時間: 18h30 / 会場: Nha hat nghe thuat quan doi / Facebook Live 配信情報 |
+| B2 | イベント情報 | 情報ブロック | 日時: 26/12/2025 / 会場: Âu Cơ Art Center / Livestream 配信情報 |
 | B3.1 | ABOUT AWARDS | ボタン | 黄色背景（ホバー時）。Awards Information ページへ遷移 |
 | B3.2 | ABOUT KUDOS | ボタン | 枠線スタイル（通常時）。Sun* Kudos ページへ遷移 |
 | B4 | Content | テキスト | 「Root Further」説明段落。静的表示 |

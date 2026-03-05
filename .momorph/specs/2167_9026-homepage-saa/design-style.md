@@ -194,7 +194,7 @@
 **ラベル（「Thời gian:」「Địa điểm:」）:**
 - font: Montserrat 16px/24px w700 ls0.15px, color: `#ffffff`
 
-**値（「18h30」「Nhà hát nghệ thuật quân đội」）:**
+**値（「26/12/2025」「Âu Cơ Art Center」）:**
 - font: Montserrat 24px/32px w700, color: `#ffea9e`
 
 **補足テキスト:**
@@ -313,6 +313,7 @@
 |---|---|
 | 「Phong trào ghi nhận」 | Montserrat 24px/32px w700, `#ffffff` |
 | 「Sun* Kudos」 | Montserrat 57px/64px w700 ls-0.25px, `#ffea9e` |
+| 「ĐIỂM MỚI CỦA SAA 2025」 | Montserrat 16px/24px w700 ls0.5px, `#ffea9e`（バッジ/ラベルテキスト） |
 | 説明文 | Montserrat 16px/24px w700 ls0.5px, `#ffffff`, text-align: justified |
 | 「Chi tiết」ボタン | 賞カードの「Chi tiết」と同スタイル |
 
@@ -377,8 +378,8 @@
 │ │  │  ┌─ Countdown (gap:40px) ──────────────────────────────┐  │  │   │
 │ │  │  │ [DD][DD] DAYS  [HH][HH] HOURS  [MM][MM] MINUTES    │  │  │   │
 │ │  │  └─────────────────────────────────────────────────────┘  │  │   │
-│ │  │  [Thời gian: 18h30] [Địa điểm: Nhà hát nghệ thuật QĐ]  │  │   │
-│ │  │  [Tường thuật trực tiếp tại Group Facebook Sun* Family]   │  │   │
+│ │  │  [Thời gian: 26/12/2025] [Địa điểm: Âu Cơ Art Center]    │  │   │
+│ │  │  [Tường thuật trực tiếp qua sóng Livestream]              │  │   │
 │ │  │                        gap: 40px                          │  │   │
 │ │  │  ┌─ CTA Buttons (gap:40px) ─────────────┐                │  │   │
 │ │  │  │ [ABOUT AWARDS →] [ABOUT KUDOS →]      │                │  │   │
@@ -529,9 +530,11 @@
 
 ## 7. レスポンシブ対応メモ
 
-| 要素 | Desktop (≥1024px) | Tablet (768px〜1023px) | Mobile (< 768px) |
+| 要素 | Desktop (> 1024px) | Tablet (640px〜1024px) | Mobile (< 640px) |
 |---|---|---|---|
 | ページパディング | 144px | 64px（推定） | 24px（推定） |
+
+※ブレークポイントはプロジェクトConstitutionに準拠（Tailwind CSS: `sm:640px`, `md:768px`, `lg:1024px`）
 | ヘッダー | 全ナビ表示 | 全ナビ表示（間隔縮小） | ハンバーガーメニュー化 |
 | カウントダウン | 3タイル横並び | 3タイル横並び（縮小） | 3タイル横並び（さらに縮小） |
 | CTAボタン | 横並び (gap:40px) | 横並び（gap縮小） | 縦積み |
