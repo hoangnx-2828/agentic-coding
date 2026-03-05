@@ -13,6 +13,11 @@ Homepage SAA（Sun* Annual Awards 2025 ホームページ）
 ### 1.2 目的
 Sun* Annual Awards 2025 イベントのメインランディングページ。イベント情報の紹介、カウントダウン表示、賞カテゴリ一覧、Sun* Kudos（社員間の認定活動）の案内を提供する。
 
+### 1.2.1 ページURL
+- パス: `/`（ルートページ）
+- ヘッダーナビでは「About SAA 2025」として表示される
+- Constitution準拠: `src/app/page.tsx`
+
 ### 1.3 対象ユーザー
 - Sun*社員（Sunner）全般
 - イベント管理者（Admin権限）
@@ -50,7 +55,11 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 **シナリオ4: ページローディング中**
 - Given: ユーザーがページにアクセスした直後
 - When: コンテンツの読み込み中
-- Then: 各セクションにスケルトンローダーまたはローディングインジケータが表示される
+- Then: 以下のセクションにスケルトンローダーが表示される:
+  - カウントダウンタイマー（数字ボックス部分）
+  - 賞カードグリッド（6枚のカードプレースホルダー）
+  - Sun* Kudosセクション（テキスト＋画像部分）
+  - ヘッダーのユーザーアバター・通知バッジ
 
 **シナリオ5: 未認証アクセス**
 - Given: ユーザーがログインしていない
@@ -245,7 +254,7 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 **シナリオ2: Tiêu chuẩn chung リンク**
 - Given: フッターが表示されている
 - When: 「Tiêu chuẩn chung」リンクをクリックする
-- Then: 共通基準ページに遷移する
+- Then: 共通基準ページ（Tiêu chuẩn chung）に遷移する（※遷移先のFrame ID・URLパスは別途確認が必要）
 
 ---
 
@@ -260,6 +269,7 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 | A1.1 | Logo | `I2167:9091;178:1033` | Sun* SAAロゴ（52x48px） |
 | A1.2 | Nav Selected | `I2167:9091;186:1579` | 選択状態ナビリンク（About SAA 2025） |
 | A1.3 | Nav Hover | `I2167:9091;186:1587` | ホバー状態ナビリンク（Awards Information） |
+| ~~A1.4~~ | *(欠番)* | - | Figmaデザイン上で欠番。A1.5に続く |
 | A1.5 | Nav Normal | `I2167:9091;186:1593` | 通常状態ナビリンク（Sun* Kudos） |
 | A1.6 | Notification | `I2167:9091;186:2101` | 通知ベル（40x40px、未読時赤バッジ付き） |
 | A1.7 | Language | `I2167:9091;186:1696` | 言語切替ボタン（108x56px、国旗+テキスト+矢印） |
@@ -455,3 +465,19 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 - フッターも全ページ共通コンポーネントとして実装推奨
 - 視覚仕様の詳細は [design-style.md](./design-style.md) を参照
 - **i18n**: 全ページ・全テキストが対象。言語はURLクエリパラメータ `?lang=vi`（ベトナム語）/ `?lang=en`（英語）で管理。ヘッダー言語切替ボタンの表示は VN / EN。デフォルト言語は `vi`
+
+---
+
+## 9. SEO / メタタグ要件
+
+| メタタグ | 値 |
+|---|---|
+| `<title>` | Sun* Annual Awards 2025 - ROOT FURTHER |
+| `<meta name="description">` | Sun* Annual Awards 2025 公式サイト。イベント情報、賞カテゴリ、Sun* Kudos活動の詳細を確認できます。 |
+| `<meta name="viewport">` | `width=device-width, initial-scale=1` |
+| Open Graph `og:title` | Sun* Annual Awards 2025 |
+| Open Graph `og:description` | ROOT FURTHER - Sun* Annual Awards 2025 |
+| Open Graph `og:image` | ROOT FURTHERキービジュアル画像URL |
+| Open Graph `og:type` | website |
+
+※ Next.js App Routerの `metadata` export または `generateMetadata` を使用して設定する。言語切替時にメタタグも対応言語に切り替わること。

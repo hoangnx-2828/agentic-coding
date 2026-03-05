@@ -121,7 +121,9 @@
 |---|---|---|---|---|
 | Normal | `#ffffff` | transparent | なし | font: 14px/20px w700 |
 | Hover | `#ffffff` | `rgba(255, 255, 255, 0.08)` | なし | border-radius: 4px, padding: 16px |
+| Active/Pressed | `#ffea9e` | `rgba(255, 255, 255, 0.12)` | なし | border-radius: 4px |
 | Selected | `#ffea9e` | transparent | 下線 2px solid `#ffea9e` | ゴールド色テキスト |
+| Selected + Hover | `#ffea9e` | `rgba(255, 234, 158, 0.08)` | 下線 2px solid `#ffea9e` | ゴールド色テキスト |
 | Focus | `#ffffff` | transparent | outline: 2px solid `#ffea9e` | キーボードナビ時 |
 
 **通知ベル (A1.6)** - Node: `I2167:9091;186:2101`
@@ -441,7 +443,9 @@
 |---|---|---|---|
 | Normal | `#ffffff` | transparent | なし |
 | Hover | `#ffffff` | `rgba(255, 255, 255, 0.08)` | border-radius: 4px |
+| Active/Pressed | `#ffea9e` | `rgba(255, 255, 255, 0.12)` | border-radius: 4px |
 | Selected | `#ffea9e` | transparent | 下線 2px solid `#ffea9e` |
+| Selected + Hover | `#ffea9e` | `rgba(255, 234, 158, 0.08)` | 下線 2px solid `#ffea9e` |
 | Focus | `#ffffff` | transparent | outline: 2px solid `#ffea9e` |
 
 ### 4.2 CTAボタン (ABOUT AWARDS / ABOUT KUDOS)
@@ -533,8 +537,6 @@
 | 要素 | Desktop (> 1024px) | Tablet (640px〜1024px) | Mobile (< 640px) |
 |---|---|---|---|
 | ページパディング | 144px | 64px（推定） | 24px（推定） |
-
-※ブレークポイントはプロジェクトConstitutionに準拠（Tailwind CSS: `sm:640px`, `md:768px`, `lg:1024px`）
 | ヘッダー | 全ナビ表示 | 全ナビ表示（間隔縮小） | ハンバーガーメニュー化 |
 | カウントダウン | 3タイル横並び | 3タイル横並び（縮小） | 3タイル横並び（さらに縮小） |
 | CTAボタン | 横並び (gap:40px) | 横並び（gap縮小） | 縦積み |
@@ -543,3 +545,5 @@
 | イベント情報 | 1行表示 | 折り返し | 折り返し |
 | Root Furtherテキスト | パディング 120px 104px | パディング縮小 | パディング縮小 |
 | フッター | 横並び | 横並び（縮小） | 縦積み |
+
+※ブレークポイントはプロジェクトConstitutionに準拠（Tailwind CSS: `sm:640px`, `md:768px`, `lg:1024px`）
