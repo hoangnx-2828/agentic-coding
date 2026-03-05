@@ -37,7 +37,7 @@
 | --text-award-value | Montserrat | 36px | 700 | 44px | - | 賞金額表示（例: 「7,000,000 VNĐ」） |
 | --text-kudos-title | Montserrat | 57px | 700 | 64px | - | 「Sun* Kudos」タイトル |
 | --text-kudos-label | Montserrat | 24px | 700 | 32px | - | 「Phong trào ghi nhận」ラベル |
-| --text-kudos-decorative | SVN-Gotham | 96px | 400 | 24px | - | 「KUDOS」装飾テキスト |
+| --text-kudos-decorative | SVN-Gotham | 96px | 400 | 24px（※） | - | 「KUDOS」装飾テキスト（装飾用のためline-heightはFigmaデータのまま） |
 | --text-body | Montserrat | 14px | 400 | 20px | - | 賞カード説明文の本文テキスト |
 | --text-body-bold | Montserrat | 14px | 700 | 20px | - | メタデータラベル（「Số lượng giải thưởng:」等）、単位ラベル |
 | --text-meta-label | Montserrat | 16px | 400 | 24px | - | 賞カードメタデータラベル行 |
@@ -163,7 +163,7 @@
 │                                                                │
 │  ┌──────────────────────────────────────────────────────────┐  │
 │  │  Footer (1440px, pad: 40px 90px)                         │  │
-│  │  ┌─────┐ [About] [Award Info*] [Tiêu chuẩn] [Bản quyền] │  │
+│  │  ┌─────┐ [About] [Award Info*] [Kudos] [Tiêu chuẩn]      │  │
 │  │  │LOGO │                                                 │  │
 │  │  └─────┘        "Bản quyền thuộc về Sun* © 2025"         │  │
 │  └──────────────────────────────────────────────────────────┘  │
@@ -211,6 +211,14 @@
 | height | 547px | `height: 547px` |
 | background | 画像 (cover) | `background: url(...) center/cover no-repeat` |
 | overlay | linear-gradient(0deg, #00101A -4.23%, rgba(0,19,32,0) 52.79%) | グラデーションオーバーレイ（下部フェード） |
+
+**KV ロゴ「ROOT FURTHER」:**
+| プロパティ | 値 |
+|----------|-----|
+| width | 338px |
+| height | 150px |
+| type | 画像（SVG またはロゴ画像） |
+| position | キービジュアル領域内、左寄せ |
 
 ---
 
@@ -260,18 +268,20 @@
 | display | flex | `display: flex` |
 | flex-direction | column | `flex-direction: column` |
 | gap | 16px | `gap: 16px` |
-| position | - | `position: sticky; top: 100px` (推奨) |
+| position | - | `position: sticky; top: 92px` (ヘッダー80px + 12px余白) |
 
 **メニュー項目:**
 
-| 項目 | Node ID | 幅 | 高さ |
-|------|---------|-----|------|
-| Top Talent | 313:8460 | auto | auto |
-| Top Project | 313:8461 | 146px | 56px |
-| Top Project Leader | 313:8462 | 146px | 72px |
-| Best Manager | 313:8463 | 165px | 56px |
-| Signature 2025 | 313:8464 | 178px | 72px |
-| MVP | 313:8465 | 95px | 56px |
+各メニュー項目は SVG アイコン（丸マーカー）+ テキストで構成される。
+
+| 項目 | Node ID | 幅 | 高さ | 構造 |
+|------|---------|-----|------|------|
+| Top Talent | 313:8460 | auto | auto | [SVGアイコン] + テキスト |
+| Top Project | 313:8461 | 146px | 56px | [SVGアイコン] + テキスト |
+| Top Project Leader | 313:8462 | 146px | 72px | [SVGアイコン] + テキスト |
+| Best Manager | 313:8463 | 165px | 56px | [SVGアイコン] + テキスト |
+| Signature 2025 - Creator | 313:8464 | 178px | 72px | [SVGアイコン] + テキスト（2行折返し） |
+| MVP | 313:8465 | 95px | 56px | [SVGアイコン] + テキスト |
 
 **メニュー項目状態:**
 | 状態 | 変更 |
@@ -294,22 +304,22 @@
 | flex-direction | column | `flex-direction: column` |
 | gap | 80px | `gap: 80px` |
 
-**カード内構造:**
+**カード内構造（タイポグラフィトークン付き）:**
 
 ```
 Award Card (856px, flex-column, gap: 80px)
 ├── Picture-Award (336x336px)
-│   └── 賞画像/アイコン
+│   └── 賞画像/アイコン (next/image, alt: "{賞名} 賞アイコン")
 └── Content (flex-column)
-    ├── タイトル (例: "Top Talent")
-    ├── 説明文
+    ├── タイトル (例: "Top Talent")          → --text-award-title (24px/700), color: #FFEA9E
+    ├── 説明文                              → --text-body (14px/400), color: #FFFFFF
     ├── 受賞数ブロック
-    │   ├── ラベル "Số lượng giải thưởng:"
-    │   ├── 数値 (例: "10")
-    │   └── 単位 (例: "Đơn vị")
+    │   ├── ラベル "Số lượng giải thưởng:"  → --text-meta-label (16px/400), color: #FFFFFF
+    │   ├── 数値 (例: "10")                → --text-meta-number (36px/700), color: #FFFFFF
+    │   └── 単位 (例: "Đơn vị")            → --text-body-bold (14px/700), color: #FFFFFF
     └── 賞金額ブロック
-        ├── ラベル "Giá trị giải thưởng:"
-        └── 金額 (例: "7.000.000 VNĐ") [Montserrat 36px/700, lh:44px]
+        ├── ラベル "Giá trị giải thưởng:"   → --text-meta-label (16px/400), color: #FFFFFF
+        └── 金額 (例: "7.000.000 VNĐ")     → --text-award-value (36px/700), color: #FFEA9E
 ```
 
 **各カードデータ:**
@@ -344,6 +354,14 @@ Award Card (856px, flex-column, gap: 80px)
 | display | flex |
 | flex-direction | column |
 | gap | 32px |
+
+**テキストカラー:**
+| 要素 | フォント | カラー |
+|------|---------|--------|
+| ラベル「Phong trào ghi nhận」 | --text-kudos-label (24px/700) | #FFFFFF |
+| タイトル「Sun* Kudos」 | --text-kudos-title (57px/700) | #FFFFFF |
+| 説明文 | --text-body (14px/400) | #DBD1C1 (--color-kudos-text) |
+| 装飾テキスト「KUDOS」 | --text-kudos-decorative (96px/400) | #DBD1C1 (--color-kudos-text), opacity: 0.3（推定） |
 
 **「Chi tiết」ボタン:**
 | プロパティ | 値 |
@@ -381,6 +399,15 @@ Award Card (856px, flex-column, gap: 80px)
 | display | flex |
 | gap | 80px |
 | align-items | center |
+| リンク項目 | About SAA 2025, Award Information, Sun* Kudos, Tiêu chuẩn chung |
+
+**フッターリンク状態:**
+| 状態 | 変更 |
+|------|------|
+| Default | color: #FFFFFF, font: Montserrat Alternates 16px/700 |
+| Active | color: #FFEA9E（現在のページに対応するリンク） |
+| Hover | color: #FFEA9E, transition: 200ms ease-in-out |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px |
 
 ---
 
@@ -412,13 +439,13 @@ Page (bg: #00101A, 1440x6410)
 │   │   └── Title "Hệ thống giải thưởng SAA 2025" (Montserrat 57px/700, #FFEA9E)
 │   │
 │   ├── AwardSystem (flex-row, gap: 80px)
-│   │   ├── MenuList (w:178, flex-col, gap:16, sticky)
-│   │   │   ├── MenuItem "Top Talent" (active: #FFEA9E + underline)
-│   │   │   ├── MenuItem "Top Project"
-│   │   │   ├── MenuItem "Top Project Leader"
-│   │   │   ├── MenuItem "Best Manager"
-│   │   │   ├── MenuItem "Signature 2025 - Creator"
-│   │   │   └── MenuItem "MVP"
+│   │   ├── MenuList (w:178, flex-col, gap:16, sticky top:92px)
+│   │   │   ├── MenuItem "Top Talent" (SVGアイコン + テキスト, active: #FFEA9E + glow)
+│   │   │   ├── MenuItem "Top Project" (SVGアイコン + テキスト)
+│   │   │   ├── MenuItem "Top Project Leader" (SVGアイコン + テキスト)
+│   │   │   ├── MenuItem "Best Manager" (SVGアイコン + テキスト)
+│   │   │   ├── MenuItem "Signature 2025 - Creator" (SVGアイコン + テキスト)
+│   │   │   └── MenuItem "MVP" (SVGアイコン + テキスト)
 │   │   │
 │   │   └── CardList (w:853, flex-col, gap:80)
 │   │       ├── AwardCard "Top Talent" (856x631, flex-col, gap:80)
@@ -446,6 +473,10 @@ Page (bg: #00101A, 1440x6410)
     ├── NavRow (flex-row, gap: 80px)
     │   ├── Logo (69x64)
     │   └── Links (flex-row, gap: 48px)
+    │       ├── "About SAA 2025"
+    │       ├── "Award Information" (active: #FFEA9E)
+    │       ├── "Sun* Kudos"
+    │       └── "Tiêu chuẩn chung"
     └── Copyright "Bản quyền thuộc về Sun* © 2025" (Montserrat Alternates 16px/700)
 ```
 
@@ -527,7 +558,7 @@ Page (bg: #00101A, 1440x6410)
 | ヘッダー | 313:8440 | `sticky top-0 z-50 bg-[#101417]/80 backdrop-blur-sm` | `<Header />` |
 | キービジュアル | 313:8437 | `relative h-[547px] bg-cover bg-center` | `<HeroBanner />` |
 | タイトルセクション | 313:8453 | `flex flex-col gap-4` | `<SectionTitle />` |
-| メニューリスト | 313:8459 | `sticky top-[100px] flex flex-col gap-4 w-[178px]` | `<AwardMenu />` |
+| メニューリスト | 313:8459 | `sticky top-[92px] flex flex-col gap-4 w-[178px]` | `<AwardMenu />` |
 | メニュー項目 | 313:8460-8465 | `px-4 py-4 text-white hover:text-[#FFEA9E]` | `<AwardMenuItem />` |
 | 賞カード | 313:8467-8510 | `flex flex-col gap-20` | `<AwardCard />` |
 | 賞画像 | I313:8467;214:2525 | `w-[336px] h-[336px] object-cover` | `<AwardImage />` |

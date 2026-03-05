@@ -44,13 +44,14 @@ Sun* Annual Awards 2025（SAA 2025）の受賞システム紹介ページ。6つ
 
 1. **Given** ページが表示されている, **When** 左メニューの「Top Talent」をクリックする, **Then** Top Talent のカードセクションまでスムーズスクロールし、メニュー項目がアクティブ状態（黄色 + 下線）になる
 2. **Given** 「Top Talent」がアクティブ状態, **When** 「Best Manager」をクリックする, **Then** Best Manager セクションまでスクロールし、アクティブ状態が切り替わる
-3. **Given** メニュー項目にカーソルを合わせた, **When** ホバーした, **Then** ハイライト効果が表示される
+3. **Given** メニュー項目にカーソルを合わせた, **When** ホバーした, **Then** テキストが黄色に変化し、text-shadow と SVG アイコンの drop-shadow が表示される
+4. **Given** ユーザーが手動でページをスクロールしている, **When** 各賞カテゴリセクションがビューポート上部に到達する, **Then** 対応する左メニュー項目が自動的にアクティブ状態に切り替わる（スクロールスパイ）
 
 ---
 
 ### ユーザーストーリー 3 - キービジュアル表示（優先度: P2）
 
-訪問者として、ページ上部に SAA 2025 のキービジュアル（バナー画像、タイトル「ROOT FURTHER」、サブタイトル「Sun* Annual Award 2025」）が表示され、イベントの雰囲気を感じたい。
+ログイン済み社員として、ページ上部に SAA 2025 のキービジュアル（バナー画像、タイトル「ROOT FURTHER」、サブタイトル「Sun* Annual Award 2025」）が表示され、イベントの雰囲気を感じたい。
 
 **この優先度の理由**: ブランディングとビジュアル体験に関わるが、機能的には補助的。
 
@@ -80,7 +81,7 @@ Sun* Annual Awards 2025（SAA 2025）の受賞システム紹介ページ。6つ
 
 ### ユーザーストーリー 5 - ヘッダーナビゲーション（優先度: P3）
 
-訪問者として、ヘッダーのナビゲーションから他のページ（About SAA 2025、Award Information、Sun* Kudos）に移動したい。
+ログイン済み社員として、ヘッダーのナビゲーションから他のページ（About SAA 2025、Award Information、Sun* Kudos）に移動したい。
 
 **この優先度の理由**: グローバルナビゲーションは共通コンポーネントとして他ページでも使用される。
 
@@ -130,9 +131,12 @@ Sun* Annual Awards 2025（SAA 2025）の受賞システム紹介ページ。6つ
 
 ### ナビゲーションフロー
 
-- From: SAA 2025 トップページ / ヘッダーナビ「Award Information」
-- To: Sun* Kudos 詳細ページ（「Chi tiết」ボタン）
-- Triggers: ヘッダーリンククリック、Sun* Kudos ボタンクリック
+- **Entry Points**: SAA 2025 トップページ / ヘッダーナビ「Award Information」/ フッターナビ「Award Information」
+- **Exit Points**:
+  - ヘッダーナビ → About SAA 2025 ページ、Sun* Kudos ページ
+  - Sun* Kudos セクション「Chi tiết」ボタン → Sun* Kudos 詳細ページ
+  - フッターナビ → About SAA 2025、Sun* Kudos、Tiêu chuẩn chung の各ページ
+- **Internal Navigation**: 左メニュー → 各賞カテゴリセクションへのスムーズスクロール（ページ内遷移）
 
 ### ビジュアル要件
 
@@ -178,8 +182,8 @@ Sun* Annual Awards 2025（SAA 2025）の受賞システム紹介ページ。6つ
 
 ### 主要エンティティ *(データが関わる場合)*
 
-- **AwardCategory（賞カテゴリ）**: id, name, description, imageUrl, awardCount, awardUnit（個人/集団）, prizeValue, displayOrder
-- **KudosPromotion（Kudos プロモーション）**: id, title, subtitle, description, ctaLabel, ctaUrl, imageUrl
+- **AwardCategory（賞カテゴリ）**: id, name, description, imageUrl, awardCount, awardUnit（個人/団体/両方）, prizeValues[], displayOrder
+- **KudosPromotion（Kudos プロモーション）**: title, subtitle, description, ctaLabel, ctaUrl, backgroundImageUrl
 
 ---
 
@@ -215,6 +219,17 @@ type AwardCategory = {
 ### Sun* Kudos プロモーションデータ
 
 - **パス**: `src/data/kudos-promotion.json`（または award-categories.json に統合）
+
+```typescript
+type KudosPromotion = {
+  title: string;             // "Sun* Kudos"
+  subtitle: string;          // "Phong trào ghi nhận"
+  description: string;       // 説明文
+  ctaLabel: string;          // "Chi tiết"
+  ctaUrl: string;            // 遷移先 URL
+  backgroundImageUrl: string; // 背景画像パス
+};
+```
 
 ---
 
@@ -280,9 +295,9 @@ type AwardCategory = {
 ## 依存関係
 
 - [x] Constitution ドキュメントが存在する（`.momorph/constitution.md`）
-- [ ] API 仕様が確定している（`.momorph/API.yml`）
-- [ ] データベース設計が完了している（`.momorph/database.sql`）
-- [ ] スクリーンフローが文書化されている（`.momorph/SCREENFLOW.md`） ← 作成中
+- [x] データソースは静的 JSON（API/DB 不要）
+- [ ] スクリーンフローが文書化されている（`.momorph/contexts/SCREENFLOW.md`） ← 作成中
+- [x] 共通コンポーネント仕様: Header/Footer（Login 仕様 `662-14387-Login` と共有）
 
 ---
 
