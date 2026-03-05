@@ -99,6 +99,18 @@ Sun* Annual Awards 2025（SAA 2025）の受賞システム紹介ページ。6つ
 - 賞カテゴリのデータが空の場合、適切なフォールバック表示がされるか？
 - 長い説明文がカードレイアウトを崩さないか？
 - スクロール中にサイドメニューのアクティブ状態が正しく追従するか？
+- ブラウザの「戻る」ボタンで前のスクロール位置に戻るか？
+- ヘッダーが sticky の状態でキービジュアル上に重なった際の視認性は確保されるか？
+- レスポンシブ切替時にメニューのアクティブ状態がリセットされないか？
+- 画像読み込み失敗時に代替テキストまたはプレースホルダーが表示されるか？
+
+---
+
+## ルーティング
+
+- **URL パス**: `/awards`（予定）
+- **認証**: 必須（ログイン済みユーザーのみアクセス可能、未認証の場合はログインページにリダイレクト）
+- **レンダリング**: Server Component（静的 JSON データを使用するため SSG が適切）
 
 ---
 
@@ -126,7 +138,15 @@ Sun* Annual Awards 2025（SAA 2025）の受賞システム紹介ページ。6つ
 
 - レスポンシブ対応: モバイル（< 640px）、タブレット（640px - 1024px）、デスクトップ（> 1024px）
 - アニメーション: スムーズスクロール、メニューホバーエフェクト
-- アクセシビリティ: キービジュアルに alt テキスト「Keyvisual Sun* Annual Award 2025」
+- アクセシビリティ:
+  - キービジュアルに alt テキスト「Keyvisual Sun* Annual Award 2025」
+  - 賞カード画像には各賞名を含む alt テキスト（例: 「Top Talent 賞アイコン」）
+  - サイドメニューは `<nav aria-label="Award categories">` で囲むこと
+  - アクティブメニュー項目には `aria-current="true"` を付与すること
+  - スムーズスクロール先のセクションには `id` 属性を設定し、メニューリンクは `href="#section-id"` で参照
+  - キーボードナビゲーション: Tab キーでメニュー項目間を移動、Enter/Space でスクロール実行
+  - フォーカス表示: `outline: 2px solid #FFEA9E, outline-offset: 2px`
+  - `prefers-reduced-motion` メディアクエリ対応: スムーズスクロールを即時移動に切替
 
 > **詳細なビジュアル仕様は `design-style.md` を参照**
 
@@ -142,6 +162,8 @@ Sun* Annual Awards 2025（SAA 2025）の受賞システム紹介ページ。6つ
 - **FR-004**: ヘッダーのナビゲーションリンクが正しいページに遷移しなければならない
 - **FR-005**: Sun* Kudos の「Chi tiết」ボタンが詳細ページに遷移しなければならない
 - **FR-006**: キービジュアル画像は中央クロップでレスポンシブ表示しなければならない
+- **FR-007**: フッターに「About SAA 2025」「Award Information」「Sun* Kudos」「Tiêu chuẩn chung」のナビゲーションリンクを表示しなければならない
+- **FR-008**: 未認証ユーザーがアクセスした場合、ログインページにリダイレクトしなければならない
 
 ### 技術要件
 
@@ -149,6 +171,10 @@ Sun* Annual Awards 2025（SAA 2025）の受賞システム紹介ページ。6つ
 - **TR-002**: 画像は next/image コンポーネントで最適化・遅延読み込みを適用すること
 - **TR-003**: スクロールイベントのリスナーは Intersection Observer API を使用し、パフォーマンスを確保すること
 - **TR-004**: ヘッダーは position: sticky で固定し、半透明背景を適用すること
+- **TR-005**: サイドメニューは `position: sticky; top: 92px`（ヘッダー80px + 12px余白）で固定すること
+- **TR-006**: スクロールスパイは Intersection Observer API を使用し、各セクションの上端がビューポート上部から100px以内に入った時点でアクティブ状態を切替えること
+- **TR-007**: コンポーネントはデフォルトで Server Component として実装し、スクロールスパイ等のクライアント状態が必要な部分のみ `"use client"` を付与すること（Constitution 準拠）
+- **TR-008**: Tailwind CSS 4.x のユーティリティクラスを優先使用し、カスタム CSS は最小限にすること（Constitution 準拠）
 
 ### 主要エンティティ *(データが関わる場合)*
 
@@ -157,14 +183,64 @@ Sun* Annual Awards 2025（SAA 2025）の受賞システム紹介ページ。6つ
 
 ---
 
-## API 依存関係
+## データソース
 
-| エンドポイント | メソッド | 目的 | ステータス |
-|--------------|--------|------|----------|
-| /api/awards/categories | GET | 全賞カテゴリの取得 | 新規（予測） |
-| /api/kudos/promotion | GET | Sun* Kudos プロモーション情報の取得 | 新規（予測） |
+このページは **静的 JSON データ**を使用する。API エンドポイントは不要。
 
-> **注**: 静的コンテンツとして SSG/ISR で生成する可能性もある。データの更新頻度に応じて判断する。
+### データファイル
+
+- **パス**: `src/data/award-categories.json`
+- **内容**: 6つの賞カテゴリ情報
+
+### データスキーマ
+
+```typescript
+type AwardCategory = {
+  id: string;
+  name: string;            // "Top Talent"
+  description: string;     // 説明文
+  imageUrl: string;        // 賞画像パス（public/images/ 配下）
+  awardCount: number;      // 受賞数
+  awardUnit: 'individual' | 'team' | 'both'; // 個人/団体/両方
+  prizeValues: {
+    label: string;         // "cho mỗi giải thưởng"
+    amount: number;        // 7000000
+    currency: string;      // "VNĐ"
+    target?: string;       // "cho giải cá nhân" | "cho giải tập thể"
+  }[];
+  displayOrder: number;    // 表示順
+};
+```
+
+### Sun* Kudos プロモーションデータ
+
+- **パス**: `src/data/kudos-promotion.json`（または award-categories.json に統合）
+
+---
+
+## 状態管理
+
+### ローカルコンポーネント状態
+
+| 状態 | 型 | 初期値 | 管理場所 |
+|------|-----|-------|---------|
+| activeCategory | string | 最初のカテゴリID | AwardMenu (Client Component) |
+| isScrolling | boolean | false | AwardMenu (スクロールスパイ制御) |
+
+### ローディング状態
+
+| 状態 | UI 表現 |
+|------|---------|
+| 画像読み込み中 | blur プレースホルダー → フェードイン（next/image のデフォルト動作） |
+
+> **注**: データは静的 JSON のためデータ取得のローディング状態は不要。
+
+### エラー状態
+
+| エラー | UI 表現 |
+|--------|---------|
+| 未認証アクセス | ログインページ（`/login`）にリダイレクト |
+| 画像読み込み失敗 | 代替画像（汎用の賞アイコンプレースホルダー）を表示 |
 
 ---
 
@@ -213,6 +289,8 @@ Sun* Annual Awards 2025（SAA 2025）の受賞システム紹介ページ。6つ
 ## 備考
 
 - Figma デザインのフレームサイズは 1440x6410px で、デスクトップファーストのデザインである
-- 左メニューは sticky 配置が推奨されるが、モバイルでは非表示またはトップバーに変更する必要がある
-- 賞カテゴリのデータは Supabase から取得するか、CMS 的に管理するかはプロジェクト方針に依存する
+- **Constitution との整合性**: Constitution はモバイルファーストを規定しているが、デザインはデスクトップ基準。実装時は Tailwind のモバイルファーストアプローチ（`sm:` → `md:` → `lg:`）で CSS を記述し、デスクトップのデザインスペックを `lg:` 以上のブレークポイントに適用すること
+- 左メニューは sticky 配置が推奨されるが、モバイルでは非表示またはスクロール可能な水平タブバーに変更する必要がある
+- 賞カテゴリのデータは静的 JSON ファイル（`src/data/award-categories.json`）で管理する（「データソース」セクション参照）
 - Signature 2025 カードは他のカードより高い（1047px vs 631-730px）ため、2つの賞金額行がある
+- Header と Footer は共通コンポーネント（Login 画面仕様 `662-14387-Login` と共有）として実装すること

@@ -32,13 +32,16 @@
 | --text-nav | Montserrat | 16px | 700 | 24px | 0.15px | ヘッダーナビゲーションリンク |
 | --text-nav-sm | Montserrat | 14px | 700 | 20px | - | 言語選択、小テキスト |
 | --text-section-subtitle | Montserrat | 16px | 700 | 24px | 0.15px | セクションサブタイトル「Sun* Annual Awards 2025」 |
-| --text-section-title | Montserrat | 48px | 700 | - | - | セクションメインタイトル「Hệ thống giải thưởng SAA 2025」（推定） |
+| --text-section-title | Montserrat | 57px | 700 | 64px | - | セクションメインタイトル「Hệ thống giải thưởng SAA 2025」 |
 | --text-award-title | Montserrat | 24px | 700 | 32px | - | 賞カテゴリタイトル（例: 「Top Talent」） |
 | --text-award-value | Montserrat | 36px | 700 | 44px | - | 賞金額表示（例: 「7,000,000 VNĐ」） |
 | --text-kudos-title | Montserrat | 57px | 700 | 64px | - | 「Sun* Kudos」タイトル |
 | --text-kudos-label | Montserrat | 24px | 700 | 32px | - | 「Phong trào ghi nhận」ラベル |
 | --text-kudos-decorative | SVN-Gotham | 96px | 400 | 24px | - | 「KUDOS」装飾テキスト |
-| --text-body | Montserrat | 14px | 700 | 20px | - | 本文テキスト、単位ラベル |
+| --text-body | Montserrat | 14px | 400 | 20px | - | 賞カード説明文の本文テキスト |
+| --text-body-bold | Montserrat | 14px | 700 | 20px | - | メタデータラベル（「Số lượng giải thưởng:」等）、単位ラベル |
+| --text-meta-label | Montserrat | 16px | 400 | 24px | - | 賞カードメタデータラベル行 |
+| --text-meta-number | Montserrat | 36px | 700 | 44px | - | 受賞数の数値表示 |
 | --text-footer | Montserrat Alternates | 16px | 700 | 24px | - | フッターテキスト・リンク |
 | --text-copyright | Montserrat Alternates | 16px | 700 | 24px | - | 著作権表示 |
 
@@ -76,6 +79,7 @@
 | トークン名 | 値 | 用途 |
 |-----------|-----|------|
 | --shadow-text-glow | 0 4px 4px rgba(0, 0, 0, 0.25), 0 0 6px #FAE287 | アクティブナビテキストの光彩効果 |
+| --shadow-icon-glow | drop-shadow(0 0 6px #FAE287) | アクティブ/ホバー時のSVGアイコン光彩効果 |
 
 ---
 
@@ -191,9 +195,10 @@
 **ナビゲーションリンク状態:**
 | 状態 | 変更 |
 |------|------|
-| Default | color: #FFFFFF, font: Montserrat 16px/700 |
-| Active | color: #FFEA9E, border-bottom: 1px solid #FFEA9E, text-shadow: 0 4px 4px rgba(0,0,0,0.25), 0 0 6px #FAE287 |
-| Hover | highlight効果 |
+| Default | color: #FFFFFF, font: Montserrat 16px/700, background: transparent |
+| Active | color: #FFEA9E, border-bottom: 1px solid #FFEA9E, text-shadow: 0 0 6px #FAE287, SVGアイコン: filter: drop-shadow(0 0 6px #FAE287), background: rgba(255,234,158,0.1) |
+| Hover | color: #FFEA9E, text-shadow: 0 0 6px #FAE287, SVGアイコン: filter: drop-shadow(0 0 6px #FAE287), background: rgba(255,234,158,0.05), transition: 200ms ease-in-out |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px |
 
 ---
 
@@ -239,7 +244,7 @@
 | プロパティ | 値 |
 |----------|-----|
 | **Node ID** | 313:8457 |
-| font | Montserrat 700 |
+| font | Montserrat 57px/700, line-height: 64px |
 | color | #FFEA9E |
 | height | 64px |
 
@@ -271,9 +276,10 @@
 **メニュー項目状態:**
 | 状態 | 変更 |
 |------|------|
-| Default | color: #FFFFFF, padding: 16px |
-| Active | color: #FFEA9E, border-bottom: 1px solid #FFEA9E, text-shadow: gold glow |
-| Hover | ハイライト効果 |
+| Default | color: #FFFFFF, padding: 16px, font: Montserrat 16px/700, background: transparent, cursor: pointer |
+| Active | color: #FFEA9E, border-bottom: 1px solid #FFEA9E, text-shadow: 0 0 6px #FAE287, SVGアイコン: filter: drop-shadow(0 0 6px #FAE287) |
+| Hover | color: #FFEA9E, text-shadow: 0 0 6px #FAE287, SVGアイコン: filter: drop-shadow(0 0 6px #FAE287), transition: 200ms ease-in-out |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px |
 
 ---
 
@@ -344,9 +350,18 @@ Award Card (856px, flex-column, gap: 80px)
 |----------|-----|
 | **Node ID** | I335:12023;313:8426 |
 | タイプ | text_link |
-| テキスト | "Chi tiết" + アイコン |
+| テキスト | "Chi tiết" + icon-arrow-right |
+| font | Montserrat 16px/700 |
 | color | #FFEA9E |
 | gap | 8px |
+| cursor | pointer |
+
+**「Chi tiết」ボタン状態:**
+| 状態 | 変更 |
+|------|------|
+| Default | color: #FFEA9E, font: Montserrat 16px/700 |
+| Hover | transform: translateX(4px), opacity: 0.8, transition: 150ms ease-in-out |
+| Focus | outline: 2px solid #FFEA9E, outline-offset: 2px |
 
 ---
 
@@ -357,6 +372,7 @@ Award Card (856px, flex-column, gap: 80px)
 | **Node ID** | 354:4323 | - |
 | width | 1440px | `width: 100%` |
 | padding | 40px 90px | `padding: 40px 90px` |
+| background | transparent（ページ背景 #00101A と同じ） | `background: transparent` |
 
 **フッターナビ:**
 | プロパティ | 値 |
@@ -393,7 +409,7 @@ Page (bg: #00101A, 1440x6410)
 │   ├── TitleSection (flex-col, gap: 16px)
 │   │   ├── Subtitle "Sun* Annual Awards 2025" (Montserrat 16px/700, #FFF)
 │   │   ├── Divider (h:1px, bg: #2E3940)
-│   │   └── Title "Hệ thống giải thưởng SAA 2025" (Montserrat, #FFEA9E)
+│   │   └── Title "Hệ thống giải thưởng SAA 2025" (Montserrat 57px/700, #FFEA9E)
 │   │
 │   ├── AwardSystem (flex-row, gap: 80px)
 │   │   ├── MenuList (w:178, flex-col, gap:16, sticky)
@@ -495,8 +511,8 @@ Page (bg: #00101A, 1440x6410)
 
 | 要素 | プロパティ | 時間 | イージング | トリガー |
 |------|----------|------|---------|---------|
-| ナビリンク | color, border-color, text-shadow | 200ms | ease-in-out | ホバー/アクティブ |
-| メニュー項目 | color, border-color | 200ms | ease-in-out | クリック/スクロール |
+| ナビリンク | color, border-color, text-shadow, filter | 200ms | ease-in-out | ホバー/アクティブ |
+| メニュー項目 | color, border-color, text-shadow, filter | 200ms | ease-in-out | クリック/スクロール/ホバー |
 | スムーズスクロール | scroll-position | 500ms | ease-out | メニュークリック |
 | CTAボタン | transform, opacity | 150ms | ease-in-out | ホバー |
 | ヘッダー | background-opacity | 200ms | ease | スクロール |
