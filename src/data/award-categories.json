@@ -1,0 +1,105 @@
+[
+  {
+    "id": "top-talent",
+    "name": "Top Talent",
+    "description": "Giải thưởng dành cho các cá nhân xuất sắc, có đóng góp nổi bật trong năm. Những người được vinh danh là những nhân tài tiêu biểu, thể hiện năng lực vượt trội và tinh thần cống hiến cho tổ chức.",
+    "imageUrl": "/images/awards/top-talent.png",
+    "awardCount": 10,
+    "awardUnit": "individual",
+    "prizeValues": [
+      {
+        "label": "cho mỗi giải thưởng",
+        "amount": 7000000,
+        "currency": "VNĐ"
+      }
+    ],
+    "displayOrder": 1
+  },
+  {
+    "id": "top-project",
+    "name": "Top Project",
+    "description": "Giải thưởng vinh danh các dự án xuất sắc nhất trong năm. Những dự án được ghi nhận đã tạo ra giá trị vượt trội, đóng góp quan trọng vào sự phát triển của công ty và mang lại sự hài lòng cho khách hàng.",
+    "imageUrl": "/images/awards/top-project.png",
+    "awardCount": 2,
+    "awardUnit": "team",
+    "prizeValues": [
+      {
+        "label": "cho mỗi giải thưởng",
+        "amount": 15000000,
+        "currency": "VNĐ"
+      }
+    ],
+    "displayOrder": 2
+  },
+  {
+    "id": "top-project-leader",
+    "name": "Top Project Leader",
+    "description": "Giải thưởng dành cho các trưởng dự án xuất sắc, những người đã dẫn dắt đội ngũ vượt qua thách thức, đảm bảo chất lượng và tiến độ dự án, đồng thời tạo ra môi trường làm việc tích cực cho team.",
+    "imageUrl": "/images/awards/top-project-leader.png",
+    "awardCount": 3,
+    "awardUnit": "individual",
+    "prizeValues": [
+      {
+        "label": "cho mỗi giải thưởng",
+        "amount": 7000000,
+        "currency": "VNĐ"
+      }
+    ],
+    "displayOrder": 3
+  },
+  {
+    "id": "best-manager",
+    "name": "Best Manager",
+    "description": "Giải thưởng vinh danh nhà quản lý xuất sắc nhất, người đã thể hiện khả năng lãnh đạo vượt trội, xây dựng đội ngũ mạnh và đóng góp chiến lược quan trọng cho sự phát triển bền vững của tổ chức.",
+    "imageUrl": "/images/awards/best-manager.png",
+    "awardCount": 1,
+    "awardUnit": "individual",
+    "prizeValues": [
+      {
+        "label": "cho giải thưởng",
+        "amount": 10000000,
+        "currency": "VNĐ"
+      }
+    ],
+    "displayOrder": 4
+  },
+  {
+    "id": "signature-2025",
+    "name": "Signature 2025 - Creator",
+    "description": "Giải thưởng đặc biệt của năm 2025, vinh danh những cá nhân và tập thể có sáng kiến đột phá, tạo ra những giải pháp sáng tạo mang lại giá trị lớn cho công ty và cộng đồng.",
+    "imageUrl": "/images/awards/signature-2025.png",
+    "awardCount": 1,
+    "awardUnit": "both",
+    "prizeValues": [
+      {
+        "label": "cho giải cá nhân",
+        "amount": 5000000,
+        "currency": "VNĐ",
+        "target": "cho giải cá nhân"
+      },
+      {
+        "label": "cho giải tập thể",
+        "amount": 8000000,
+        "currency": "VNĐ",
+        "target": "cho giải tập thể"
+      }
+    ],
+    "displayOrder": 5
+  },
+  {
+    "id": "mvp",
+    "name": "MVP (Most Valuable Person)",
+    "description": "Giải thưởng cao quý nhất dành cho cá nhân có đóng góp giá trị nhất trong năm. MVP là người đã thể hiện xuất sắc trên mọi phương diện, từ năng lực chuyên môn đến tinh thần đồng đội và sự cống hiến.",
+    "imageUrl": "/images/awards/mvp.png",
+    "awardCount": 1,
+    "awardUnit": "individual",
+    "prizeValues": [
+      {
+        "label": "cho giải thưởng",
+        "amount": 15000000,
+        "currency": "VNĐ"
+      }
+    ],
+    "displayOrder": 6
+  }
+]

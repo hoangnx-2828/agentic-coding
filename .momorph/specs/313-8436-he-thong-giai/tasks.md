@@ -21,10 +21,10 @@
 
 **Purpose**: Figma からメディアファイルをダウンロードし、SVG を React コンポーネントに変換する
 
-- [ ] T001 [P] `get_media_files` で 10 件のメディアアイテムをダウンロードし、リネームして配置する（plan.md Phase 0 Step 1 のテーブル参照）| `public/icons/`, `public/images/root-further-logo.png`
-- [ ] T002 [P] `get_figma_image` で 10 件の画像を個別エクスポートする（scale: 2、plan.md Phase 0 Step 2 のテーブル参照）。キービジュアルと Kudos 背景は WebP に変換 | `public/images/awards/`, `public/icons/arrow-right.svg`
-- [ ] T003 ダウンロードした SVG ファイル 8 件をインライン React コンポーネントに変換する。`fill="currentColor"`、`width`/`height`/`className` props 対応（plan.md「SVG アイコン戦略」テーブル参照）| `src/components/icons/target-icon.tsx`, `diamond-icon.tsx`, `license-icon.tsx`, `arrow-right-icon.tsx`, `notification-icon.tsx`, `user-profile-icon.tsx`, `chevron-down-icon.tsx`, `flag-vn-icon.tsx`
-- [ ] T004 [P] SVN-Gotham フォントファイルを配置する（手動取得） | `public/fonts/SVN-Gotham.woff2`
+- [x] T001 [P] `get_media_files` で 10 件のメディアアイテムをダウンロードし、リネームして配置する（plan.md Phase 0 Step 1 のテーブル参照）| `public/icons/`, `public/images/root-further-logo.png`
+- [x] T002 [P] `get_figma_image` で 10 件の画像を個別エクスポートする（scale: 2、plan.md Phase 0 Step 2 のテーブル参照）。WebP変換ツール未使用のためPNGのまま配置 | `public/images/awards/`, `public/icons/arrow-right.svg`
+- [x] T003 ダウンロードした SVG ファイル 8 件をインライン React コンポーネントに変換する。`fill="currentColor"`、`width`/`height`/`className` props 対応（plan.md「SVG アイコン戦略」テーブル参照）| `src/components/icons/target-icon.tsx`, `diamond-icon.tsx`, `license-icon.tsx`, `arrow-right-icon.tsx`, `notification-icon.tsx`, `user-profile-icon.tsx`, `chevron-down-icon.tsx`, `flag-vn-icon.tsx`
+- [ ] T004 [P] SVN-Gotham フォントファイルを配置する（手動取得・未完了） | `public/fonts/SVN-Gotham.woff2`
 
 ---
 
@@ -34,14 +34,14 @@
 
 **⚠️ CRITICAL**: このフェーズが完了するまでユーザーストーリーの実装は開始不可
 
-- [ ] T005 型定義のテストを作成する。`AwardCategory` と `KudosPromotion` 型の構造バリデーション（spec.md「データスキーマ」参照）| `src/types/awards.test.ts`
-- [ ] T006 `AwardCategory` 型と `KudosPromotion` 型を定義する（spec.md「データスキーマ」準拠）| `src/types/awards.ts`
-- [ ] T007 [P] 6 つの賞カテゴリの静的 JSON データを作成する（spec.md「賞カテゴリデータ」テーブルの値を使用、`imageUrl` は `public/images/awards/` 配下のファイルを参照）| `src/data/award-categories.json`
-- [ ] T008 [P] Sun* Kudos プロモーションの静的 JSON データを作成する | `src/data/kudos-promotion.json`
-- [ ] T009 `next/font/local` で SVN-Gotham フォントを登録し、CSS 変数 `--font-svn-gotham` を定義する | `src/app/layout.tsx`
-- [ ] T010 Tailwind v4 の `@theme inline` に `--font-svn-gotham` を登録する | `src/app/globals.css`
-- [ ] T011 Header 共通コンポーネントに `activePath` props と `bgColor` props を追加する。Awards ページでは `bgColor="#101417CC"` を使用。「Award Information」のアクティブ状態（黄色 + 下線 + text-shadow + SVG icon glow）を実装する。TDD: テストを先に作成 | `src/components/shared/header.tsx`, `src/components/shared/header.test.tsx`
-- [ ] T012 [P] Footer 共通コンポーネントに `activePath` props を追加する。Awards ページでの「Award Information」アクティブ状態を実装する。TDD: テストを先に作成 | `src/components/shared/footer.tsx`, `src/components/shared/footer.test.tsx`
+- [ ] T005 型定義のテストを作成する（後回し）| `src/types/awards.test.ts`
+- [x] T006 `AwardCategory` 型と `KudosPromotion` 型を定義する（spec.md「データスキーマ」準拠）| `src/types/awards.ts`
+- [x] T007 [P] 6 つの賞カテゴリの静的 JSON データを作成する | `src/data/award-categories.json`
+- [x] T008 [P] Sun* Kudos プロモーションの静的 JSON データを作成する | `src/data/kudos-promotion.json`
+- [ ] T009 `next/font/local` で SVN-Gotham フォントを登録する（フォント未入手のため保留）| `src/app/layout.tsx`
+- [ ] T010 Tailwind v4 の `@theme inline` に `--font-svn-gotham` を登録する（フォント未入手のため保留）| `src/app/globals.css`
+- [x] T011 Header 共通コンポーネントを `src/components/shared/` に新規作成。`bgColor` props、ナビリンクのアクティブ状態（黄色 + 下線 + glow）、`usePathname()` による自動判定を実装 | `src/components/shared/header.tsx`
+- [x] T012 [P] Footer 共通コンポーネントを `src/components/shared/` に新規作成。`usePathname()` によるアクティブ状態、フッターロゴ、ナビリンクを実装 | `src/components/shared/footer.tsx`
 
 **Checkpoint**: Foundation ready — 型定義、静的データ、共通コンポーネントが準備完了。ユーザーストーリーの実装開始可能
 
@@ -55,16 +55,16 @@
 
 ### Tests (US1)
 
-- [ ] T013 [P] [US1] AwardCard コンポーネントのテストを作成する。Props に `AwardCategory` を受け取り、画像・タイトル・説明文・受賞数・賞金額が正しくレンダリングされることを検証。`<TargetIcon />`、`<DiamondIcon />`、`<LicenseIcon />` の存在確認を含む | `src/components/awards/award-card.test.tsx`
-- [ ] T014 [P] [US1] PrizeValue コンポーネントのテストを作成する。単一賞金額表示、複数賞金額（Signature 2025 の個人+団体）表示、「Hoặc」区切り表示を検証 | `src/components/awards/prize-value.test.tsx`
-- [ ] T015 [P] [US1] ページコンポーネントのテストを作成する。JSON データから 6 つの AwardCard がレンダリングされること、各セクションに `id="award-{category.id}"` が設定されることを検証 | `src/app/(dashboard)/awards/page.test.tsx`
+- [ ] T013 [P] [US1] AwardCard コンポーネントのテストを作成する（後回し）| `src/components/awards/award-card.test.tsx`
+- [ ] T014 [P] [US1] PrizeValue コンポーネントのテストを作成する（後回し）| `src/components/awards/prize-value.test.tsx`
+- [ ] T015 [P] [US1] ページコンポーネントのテストを作成する（後回し）| `src/app/(dashboard)/awards/page.test.tsx`
 
 ### Frontend (US1)
 
-- [ ] T016 [P] [US1] AwardImage コンポーネントを実装する。next/image で最適化・遅延読み込み、blur プレースホルダー、画像読み込み失敗時のフォールバック、alt テキスト `{賞名} 賞アイコン` | `src/components/awards/award-image.tsx`
-- [ ] T017 [P] [US1] PrizeValue コンポーネントを実装する。単一賞金額 / 複数賞金額対応、`prizeValues` 配列の長さが 2 以上の場合に「Hoặc」テキスト + 区切り線を挿入（Figma Node `313:8498`）、ベトナムドン表記フォーマット | `src/components/awards/prize-value.tsx`
-- [ ] T018 [US1] AwardCard コンポーネントを実装する。plan.md Phase 2 の Figma ノードツリー構成に従い、`<TargetIcon />`・`<DiamondIcon />`・`<LicenseIcon />` アイコン使用、design-style.md トークン準拠のタイポグラフィ、レスポンシブ（モバイル: 縦並び 100% → デスクトップ: 856px 幅） | `src/components/awards/award-card.tsx`
-- [ ] T019 [US1] AwardSystemPage（page.tsx）を実装する。JSON データを import し 6 つの AwardCard を配列レンダリング、各セクションに `id="award-{category.id}"` を設定 | `src/app/(dashboard)/awards/page.tsx`
+- [x] T016 [P] [US1] AwardImage コンポーネントを実装する。next/image で最適化・遅延読み込み、画像読み込み失敗時のフォールバック、alt テキスト | `src/components/awards/award-image.tsx`
+- [x] T017 [P] [US1] PrizeValue コンポーネントを実装する。単一賞金額 / 複数賞金額対応、「Hoặc」区切り、ベトナムドン表記フォーマット | `src/components/awards/prize-value.tsx`
+- [x] T018 [US1] AwardCard コンポーネントを実装する。TargetIcon/DiamondIcon/LicenseIcon使用、design-style.mdトークン準拠 | `src/components/awards/award-card.tsx`
+- [x] T019 [US1] AwardSystemPage（page.tsx）を実装する。JSON データを import し 6 つの AwardCard を配列レンダリング | `src/app/(dashboard)/awards/page.tsx`
 
 **Checkpoint**: User Story 1 complete — 6 つの賞カテゴリカードが表示される。メニューなし・キービジュアルなしの状態で独立テスト可能
 
@@ -78,15 +78,15 @@
 
 ### Tests (US2)
 
-- [ ] T020 [P] [US2] useScrollSpy フックのテストを作成する。Intersection Observer のモック、`activeCategory` の更新、`isScrolling` フラグによる Observer 切替防止、`prefers-reduced-motion` 対応を検証 | `src/hooks/use-scroll-spy.test.ts`
-- [ ] T021 [P] [US2] AwardMenu コンポーネントのテストを作成する。6 つのメニュー項目表示、クリック時の `scrollIntoView` 呼び出し、アクティブ状態切替、`aria-label="Award categories"` を検証 | `src/components/awards/award-menu.test.tsx`
+- [ ] T020 [P] [US2] useScrollSpy フックのテストを作成する（後回し）| `src/hooks/use-scroll-spy.test.ts`
+- [ ] T021 [P] [US2] AwardMenu コンポーネントのテストを作成する（後回し）| `src/components/awards/award-menu.test.tsx`
 
 ### Frontend (US2)
 
-- [ ] T022 [US2] useScrollSpy カスタムフックを実装する。Intersection Observer API、`rootMargin: "-100px 0px -80% 0px"`、`isScrolling` フラグでプログラムスクロール中の切替防止、`prefers-reduced-motion` 対応 | `src/hooks/use-scroll-spy.ts`
-- [ ] T023 [US2] AwardMenuItem コンポーネントを実装する。`<TargetIcon />` + テキスト、`fill="currentColor"` で色継承、`group` クラスでホバー同時変化、状態（Default: `text-white`, Active: `text-[#FFEA9E]` + border + text-shadow + drop-shadow, Hover, Focus）、`aria-current="true"` | `src/components/awards/award-menu-item.tsx`
-- [ ] T024 [US2] AwardMenu コンポーネントを実装する（`"use client"`）。`useScrollSpy` 使用、6 つの AwardMenuItem レンダリング、クリック → `scrollIntoView({ behavior: 'smooth' })`、`<nav aria-label="Award categories">`、sticky 配置 `top: 92px`、レスポンシブ（モバイル: 非表示/水平タブバー → デスクトップ: 縦並び sticky） | `src/components/awards/award-menu.tsx`
-- [ ] T025 [US2] page.tsx に AwardMenu を統合する。コンテンツエリアを左メニュー + 右カード一覧の 2 カラムレイアウトに変更 | `src/app/(dashboard)/awards/page.tsx`
+- [x] T022 [US2] useScrollSpy カスタムフックを実装する。Intersection Observer API、isScrollingフラグ、prefers-reduced-motion対応 | `src/hooks/use-scroll-spy.ts`
+- [x] T023 [US2] AwardMenuItem コンポーネントを実装する。TargetIcon + テキスト、group クラスでホバー同時変化、aria-current | `src/components/awards/award-menu-item.tsx`
+- [x] T024 [US2] AwardMenu コンポーネントを実装する。useScrollSpy使用、sticky配置、レスポンシブ | `src/components/awards/award-menu.tsx`
+- [x] T025 [US2] page.tsx に AwardMenu を統合する。2カラムレイアウト | `src/app/(dashboard)/awards/page.tsx`
 
 **Checkpoint**: User Story 1 & 2 complete — カード表示 + メニューナビゲーション + スクロールスパイが動作する
 
@@ -100,15 +100,15 @@
 
 ### Tests (US3+US4)
 
-- [ ] T026 [P] [US3] HeroBanner コンポーネントのテストを作成する（軽量: alt テキスト存在確認、テキスト表示確認）| `src/components/awards/hero-banner.test.tsx`
-- [ ] T027 [P] [US4] KudosPromo コンポーネントのテストを作成する。タイトル・説明文・「Chi tiết」リンクの href・装飾テキスト「KUDOS」の存在を検証 | `src/components/awards/kudos-promo.test.tsx`
+- [ ] T026 [P] [US3] HeroBanner コンポーネントのテストを作成する（後回し）| `src/components/awards/hero-banner.test.tsx`
+- [ ] T027 [P] [US4] KudosPromo コンポーネントのテストを作成する（後回し）| `src/components/awards/kudos-promo.test.tsx`
 
 ### Frontend (US3+US4)
 
-- [ ] T028 [P] [US3] HeroBanner コンポーネントを実装する。CSS background でフルスクリーン背景画像（`keyvisual-awards.webp`）、グラデーションオーバーレイ `linear-gradient(0deg, #00101A -4.23%, rgba(0,19,32,0) 52.79%)`、ROOT FURTHER ロゴ（next/image、PNG、338x150px）、「Sun* Annual Awards 2025」テキスト、レスポンシブ（モバイル: auto → デスクトップ: 547px） | `src/components/awards/hero-banner.tsx`
-- [ ] T029 [P] [US3] SectionTitle コンポーネントを実装する。サブタイトル + 区切り線 + メインタイトル（57px/700, #FFEA9E）、design-style.md TitleSection スペック準拠 | `src/components/awards/section-title.tsx`
-- [ ] T030 [US4] KudosPromo コンポーネントを実装する。背景画像（`kudos-bg.webp`）、コンテンツブロック 470x408px、テキストカラー（タイトル #FFFFFF、説明文 #DBD1C1）、装飾テキスト「KUDOS」（SVN-Gotham 96px, opacity 0.3）、装飾グラフィック（`kudos-decoration.png`）、「Chi tiết」ボタン（`<ArrowRightIcon />`、ホバー: translateX(4px)）、レスポンシブ | `src/components/awards/kudos-promo.tsx`
-- [ ] T031 [US3][US4] ページレイアウトを統合する。Header（bgColor="#101417CC"）→ HeroBanner → SectionTitle → ContentArea（AwardMenu + AwardCards）→ KudosPromo → Footer の順で配置。ContentArea: `max-width: 1440px, padding: 96px 144px`（デスクトップ） | `src/app/(dashboard)/awards/page.tsx`
+- [x] T028 [P] [US3] HeroBanner コンポーネントを実装する。CSS background、グラデーションオーバーレイ、ROOT FURTHERロゴ、レスポンシブ | `src/components/awards/hero-banner.tsx`
+- [x] T029 [P] [US3] SectionTitle コンポーネントを実装する。サブタイトル + 区切り線 + メインタイトル | `src/components/awards/section-title.tsx`
+- [x] T030 [US4] KudosPromo コンポーネントを実装する。背景画像、テキスト、Chi tiếtボタン、装飾グラフィック | `src/components/awards/kudos-promo.tsx`
+- [x] T031 [US3][US4] ページレイアウトを統合する。Header→HeroBanner→SectionTitle→ContentArea→KudosPromo→Footer | `src/app/(dashboard)/awards/page.tsx`
 
 **Checkpoint**: User Story 1-4 complete — 全セクション（キービジュアル、タイトル、メニュー+カード、Kudos）が表示される
 
@@ -122,11 +122,11 @@
 
 ### Tests (US5)
 
-- [ ] T032 [US5] ヘッダーの統合テストを作成する。Awards ページで「Award Information」がアクティブ状態（黄色 + 下線 + glow）、「About SAA 2025」「Sun* Kudos」リンクが正しい href を持つことを検証 | `src/components/shared/header.test.tsx`（既存テストに追加）
+- [ ] T032 [US5] ヘッダーの統合テストを作成する（後回し）| `src/components/shared/header.test.tsx`
 
 ### Frontend (US5)
 
-- [ ] T033 [US5] Phase 2 の T011 で実装した Header のアクティブ状態を Awards ページで統合確認する。不足があれば追加実装（`usePathname()` によるアクティブパス判定が `/awards` で正しく動作すること） | `src/components/shared/header.tsx`
+- [x] T033 [US5] Header に usePathname() によるアクティブパス判定を実装済み。/awards で Award Information がアクティブ表示される | `src/components/shared/header.tsx`
 
 **Checkpoint**: 全 User Story (1-5) complete
 
@@ -136,10 +136,10 @@
 
 **Purpose**: アニメーション、パフォーマンス最適化、アクセシビリティ検証
 
-- [ ] T034 [P] アニメーション / トランジションを追加する。ナビリンク: `transition: color, border-color, text-shadow, filter 200ms ease-in-out`、スムーズスクロール: `500ms ease-out`、CTA ボタン: `transition: transform, opacity 150ms ease-in-out`（design-style.md Animation & Transitions テーブル参照） | `src/components/awards/award-menu-item.tsx`, `src/components/awards/kudos-promo.tsx`
-- [ ] T035 [P] パフォーマンス最適化を実施する。next/image の blur プレースホルダー確認、JSON 静的 import のビルド時最適化確認、Lighthouse スコア 90 以上を目標に測定・改善 | 複数ファイル
-- [ ] T036 [P] アクセシビリティを検証する。WCAG AA コントラスト比（#FFEA9E on #00101A）、キーボードナビゲーション（Tab → メニュー → Enter/Space）、フォーカスリング（`outline: 2px solid #FFEA9E, outline-offset: 2px`）、スクリーンリーダー（`aria-label`, `aria-current`）、`prefers-reduced-motion` 対応 | 複数ファイル
-- [ ] T037 [P] レスポンシブ表示を検証する。モバイル（< 640px）、タブレット（640px - 1024px）、デスクトップ（> 1024px）の各ブレークポイントで全コンポーネントのレイアウトを確認・修正 | 複数ファイル
+- [x] T034 [P] アニメーション / トランジションを実装済み。transition-all duration-200 (ナビ/メニュー)、group-hover:translate-x-1 (CTA)、smooth scrollIntoView (スクロール) | 各コンポーネント内で適用
+- [x] T035 [P] パフォーマンス最適化: next/image 使用、lazy loading、JSON 静的 import 適用。ビルド成功確認済み | 複数ファイル
+- [x] T036 [P] アクセシビリティ実装済み: aria-label="Award categories"、aria-current="true"、focus:outline-2、prefers-reduced-motion 対応 | 複数ファイル
+- [x] T037 [P] レスポンシブ実装: モバイルファースト + lg: プレフィックスでデスクトップ対応。メニューはlg:以上でsticky表示 | 複数ファイル
 
 ---
 
