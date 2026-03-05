@@ -21,7 +21,7 @@
 
 **Purpose**: プロジェクト初期設定。アセット取得とテストフレームワークのセットアップ
 
-- [ ] T001 Figma からメディアファイルをダウンロードし `public/` に配置。以下のファイルを取得すること: | public/images/, public/icons/
+- [x] T001 Figma からメディアファイルをダウンロードし `public/` に配置。以下のファイルを取得すること: | public/images/, public/icons/
   - `get_media_files(fileKey: "9ypp4enmFmdK3YAFJLIu6C", frameId: "662:14387")` で5件のメディアを取得:
     - `MM_MEDIA_Logo` (nodeId: `I662:14391;178:1033;178:1030`, PNG) → `public/icons/logo.png`
     - `MM_MEDIA_VN` (nodeId: `I662:14391;186:1696;186:1821;186:1709`, SVG) → `public/icons/flag-vn.svg`
@@ -30,8 +30,8 @@
     - `MM_MEDIA_Google` (nodeId: `I662:14426;186:1766`, SVG) → `public/icons/google.svg`
   - `get_figma_image(fileKey: "9ypp4enmFmdK3YAFJLIu6C", nodeIds: ["662:14388"], scale: 2)` で背景キービジュアル画像を取得 → `public/images/keyvisual.webp` に保存（WebP変換推奨）
   - ディレクトリ作成: `mkdir -p public/images public/icons`
-- [ ] T002 [P] Vitest + テストライブラリの devDependencies 追加（vitest, @testing-library/react, @testing-library/jest-dom, @vitejs/plugin-react, jsdom）。`test` / `test:watch` スクリプト追加 | package.json
-- [ ] T003 [P] Vitest 設定ファイル作成（@vitejs/plugin-react, jsdom 環境, `@/` パスエイリアス, setupFiles に jest-dom） | vitest.config.ts
+- [x] T002 [P] Vitest + テストライブラリの devDependencies 追加（vitest, @testing-library/react, @testing-library/jest-dom, @vitejs/plugin-react, jsdom）。`test` / `test:watch` スクリプト追加 | package.json
+- [x] T003 [P] Vitest 設定ファイル作成（@vitejs/plugin-react, jsdom 環境, `@/` パスエイリアス, setupFiles に jest-dom） | vitest.config.ts
 
 ---
 
@@ -41,12 +41,12 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 [P] ルートレイアウトのフォント変更: Geist → Montserrat / Montserrat Alternates（`next/font/google`）。CSS 変数 `--font-montserrat` / `--font-montserrat-alternates` を `<html>` className に設定。メタデータ title を "SAA 2025" に更新 | src/app/layout.tsx
-- [ ] T005 [P] Tailwind CSS v4 の `@theme inline` ブロックに `--font-montserrat` / `--font-montserrat-alternates` を登録。既存の `--font-sans` を Montserrat に更新 | src/app/globals.css
-- [ ] T006 [P] **TDD Red**: リダイレクト URL バリデーションのユニットテスト作成。テストケース: `/` 開始パス許可、外部 URL 拒否（`http://`, `//`, `javascript:`）、255 文字制限、空/undefined 時のデフォルト `/` | src/utils/validate-redirect.test.ts
-- [ ] T007 **TDD Green**: `validateRedirect()` 関数実装。`/` 開始内部パスのみ許可、プロトコル付き URL 拒否、最大 255 文字、デフォルト `/` 返却 | src/utils/validate-redirect.ts
-- [ ] T008 [P] **TDD Red**: ルートミドルウェアのテスト作成。テストケース: セッションリフレッシュ呼び出し、未認証→ `/login?redirectTo=...` リダイレクト、認証済み `/login` アクセス→ `/` リダイレクト、静的ファイル除外、`supabaseResponse` 返却 | src/middleware.test.ts
-- [ ] T009 **TDD Green**: ルートミドルウェア実装。`libs/supabase/middleware.ts` の `createClient(request)` を使用。`supabase.auth.getUser()` でセッションリフレッシュ。保護ルート未認証→ `/login?redirectTo=...`、認証済み `/login` → `/` リダイレクト。`config.matcher` で静的ファイル・callback 除外 | src/middleware.ts
+- [x] T004 [P] ルートレイアウトのフォント変更: Geist → Montserrat / Montserrat Alternates（`next/font/google`）。CSS 変数 `--font-montserrat` / `--font-montserrat-alternates` を `<html>` className に設定。メタデータ title を "SAA 2025" に更新 | src/app/layout.tsx
+- [x] T005 [P] Tailwind CSS v4 の `@theme inline` ブロックに `--font-montserrat` / `--font-montserrat-alternates` を登録。既存の `--font-sans` を Montserrat に更新 | src/app/globals.css
+- [x] T006 [P] **TDD Red**: リダイレクト URL バリデーションのユニットテスト作成。テストケース: `/` 開始パス許可、外部 URL 拒否（`http://`, `//`, `javascript:`）、255 文字制限、空/undefined 時のデフォルト `/` | src/utils/validate-redirect.test.ts
+- [x] T007 **TDD Green**: `validateRedirect()` 関数実装。`/` 開始内部パスのみ許可、プロトコル付き URL 拒否、最大 255 文字、デフォルト `/` 返却 | src/utils/validate-redirect.ts
+- [x] T008 [P] **TDD Red**: ルートミドルウェアのテスト作成。テストケース: セッションリフレッシュ呼び出し、未認証→ `/login?redirectTo=...` リダイレクト、認証済み `/login` アクセス→ `/` リダイレクト、静的ファイル除外、`supabaseResponse` 返却 | src/middleware.test.ts
+- [x] T009 **TDD Green**: ルートミドルウェア実装。`libs/supabase/middleware.ts` の `createClient(request)` を使用。`supabase.auth.getUser()` でセッションリフレッシュ。保護ルート未認証→ `/login?redirectTo=...`、認証済み `/login` → `/` リダイレクト。`config.matcher` で静的ファイル・callback 除外 | src/middleware.ts
 
 **Checkpoint**: Foundation 完了 — フォント適用済み、バリデーション・ミドルウェア動作確認。ユーザーストーリー実装開始可能
 
@@ -62,16 +62,16 @@
 
 ### Backend (US1)
 
-- [ ] T010 [P] [US1] **TDD Red**: OAuth コールバック Route Handler のテスト作成。テストケース: `code` パラメータで `exchangeCodeForSession` 呼び出し、成功時 `next` パラメータへリダイレクト、`next` 未指定時 `/` リダイレクト、`code` なしエラー、交換失敗時 `/login?error=...` リダイレクト、`x-forwarded-host` での origin 解決 | src/app/auth/callback/route.test.ts
-- [ ] T011 [US1] **TDD Green**: OAuth コールバック Route Handler 実装。`searchParams` から `code` / `next` 取得、`createClient()` でサーバークライアント作成、`exchangeCodeForSession(code)` 実行、`validateRedirect(next)` で検証、成功→リダイレクト / 失敗→ `/login?error=auth_error&error_description=...` | src/app/auth/callback/route.ts
+- [x] T010 [P] [US1] **TDD Red**: OAuth コールバック Route Handler のテスト作成。テストケース: `code` パラメータで `exchangeCodeForSession` 呼び出し、成功時 `next` パラメータへリダイレクト、`next` 未指定時 `/` リダイレクト、`code` なしエラー、交換失敗時 `/login?error=...` リダイレクト、`x-forwarded-host` での origin 解決 | src/app/auth/callback/route.test.ts
+- [x] T011 [US1] **TDD Green**: OAuth コールバック Route Handler 実装。`searchParams` から `code` / `next` 取得、`createClient()` でサーバークライアント作成、`exchangeCodeForSession(code)` 実行、`validateRedirect(next)` で検証、成功→リダイレクト / 失敗→ `/login?error=auth_error&error_description=...` | src/app/auth/callback/route.ts
 
 ### Frontend (US1)
 
-- [ ] T012 [P] [US1] **TDD Red**: LoginButton コンポーネントのテスト作成。テストケース: ボタン表示・クリックで `signInWithOAuth` 呼び出し、`redirectTo` が callback URL に含まれる、クリック後 `isLoading` で disabled、`error` props でエラーメッセージ表示、次のクリックでエラークリア、ARIA 属性（`aria-label`, `aria-busy`, `aria-disabled`）、エラー `role="alert"` | src/components/login/login-button.test.tsx
-- [ ] T013 [P] [US1] Header コンポーネント作成（Server Component）。ロゴ（`/icons/logo.png` 52x48px）+ 静的 LanguageSelector（国旗 `/icons/flag-vn.svg` + "VN" テキスト + 矢印 `/icons/chevron-down.svg`、見た目のみ、クリックハンドラなし）。レスポンシブ: mobile `px-4` → tablet `sm:px-12` → desktop `lg:px-36`。`fixed top-0 w-full h-20 z-50 bg-[#0B0F12]/80` | src/components/login/header.tsx
-- [ ] T014 [P] [US1] Footer コンポーネント作成（Server Component）。著作権テキスト「Bản quyền thuộc về Sun* © 2025」。`border-t border-[#2E3940]`、Montserrat Alternates 16px/24px bold white center。レスポンシブパディング: mobile `px-4 py-6` → tablet `sm:px-12 sm:py-8` → desktop `lg:px-[90px] lg:py-10` | src/components/login/footer.tsx
-- [ ] T015 [US1] **TDD Green**: LoginButton Client Component 実装（`"use client"`）。`signInWithOAuth({ provider: 'google', options: { redirectTo: \`${origin}/auth/callback?next=${encodeURIComponent(redirectTo)}\` } })`。`isLoading` state で disabled + スピナー。props `error` / `errorDescription` でエラー表示。次のクリックでエラークリア。Google アイコン（`/icons/google.svg` 24x24px）+ テキスト + ARIA 属性 | src/components/login/login-button.tsx
-- [ ] T016 [US1] ログインページ作成（Server Component）。`await searchParams` で `redirectTo` / `error` / `error_description` 取得。`validateRedirect(redirectTo)` でサーバーサイドバリデーション。セッション確認→認証済みなら `redirect('/')`。背景画像（`/images/keyvisual.webp` を CSS `background: url(...) center/cover no-repeat`）+ 左グラデーション（`linear-gradient(90deg, #00101A 0%, #00101A 25.41%, transparent 100%)`）+ 下グラデーション（`linear-gradient(0deg, #00101A 22.48%, transparent 51.74%)`）+ Header + ヒーローセクション（ROOT FURTHER ロゴ `/images/root-further-logo.png` 451x200px + 説明テキスト + LoginButton）+ Footer。モバイルファースト responsive layout | src/app/(auth)/login/page.tsx
+- [x] T012 [P] [US1] **TDD Red**: LoginButton コンポーネントのテスト作成。テストケース: ボタン表示・クリックで `signInWithOAuth` 呼び出し、`redirectTo` が callback URL に含まれる、クリック後 `isLoading` で disabled、`error` props でエラーメッセージ表示、次のクリックでエラークリア、ARIA 属性（`aria-label`, `aria-busy`, `aria-disabled`）、エラー `role="alert"` | src/components/login/login-button.test.tsx
+- [x] T013 [P] [US1] Header コンポーネント作成（Server Component）。ロゴ（`/icons/logo.png` 52x48px）+ 静的 LanguageSelector（国旗 `/icons/flag-vn.svg` + "VN" テキスト + 矢印 `/icons/chevron-down.svg`、見た目のみ、クリックハンドラなし）。レスポンシブ: mobile `px-4` → tablet `sm:px-12` → desktop `lg:px-36`。`fixed top-0 w-full h-20 z-50 bg-[#0B0F12]/80` | src/components/login/header.tsx
+- [x] T014 [P] [US1] Footer コンポーネント作成（Server Component）。著作権テキスト「Bản quyền thuộc về Sun* © 2025」。`border-t border-[#2E3940]`、Montserrat Alternates 16px/24px bold white center。レスポンシブパディング: mobile `px-4 py-6` → tablet `sm:px-12 sm:py-8` → desktop `lg:px-[90px] lg:py-10` | src/components/login/footer.tsx
+- [x] T015 [US1] **TDD Green**: LoginButton Client Component 実装（`"use client"`）。`signInWithOAuth({ provider: 'google', options: { redirectTo: \`${origin}/auth/callback?next=${encodeURIComponent(redirectTo)}\` } })`。`isLoading` state で disabled + スピナー。props `error` / `errorDescription` でエラー表示。次のクリックでエラークリア。Google アイコン（`/icons/google.svg` 24x24px）+ テキスト + ARIA 属性 | src/components/login/login-button.tsx
+- [x] T016 [US1] ログインページ作成（Server Component）。`await searchParams` で `redirectTo` / `error` / `error_description` 取得。`validateRedirect(redirectTo)` でサーバーサイドバリデーション。セッション確認→認証済みなら `redirect('/')`。背景画像（`/images/keyvisual.webp` を CSS `background: url(...) center/cover no-repeat`）+ 左グラデーション（`linear-gradient(90deg, #00101A 0%, #00101A 25.41%, transparent 100%)`）+ 下グラデーション（`linear-gradient(0deg, #00101A 22.48%, transparent 51.74%)`）+ Header + ヒーローセクション（ROOT FURTHER ロゴ `/images/root-further-logo.png` 451x200px + 説明テキスト + LoginButton）+ Footer。モバイルファースト responsive layout | src/app/(auth)/login/page.tsx
 
 **Checkpoint**: US1 完了 — Google OAuth ログイン、セッション作成、リダイレクトバック、エラー表示が動作確認可能
 
@@ -85,9 +85,9 @@
 
 ### Frontend (US2)
 
-- [ ] T017 [US2] **TDD Red**: LanguageSelector コンポーネントのテスト作成。テストケース: デフォルト閉じ状態、クリックでドロップダウン表示・矢印回転、言語選択でドロップダウン閉じる、外側クリックで閉じる、Escape キーで閉じる、ARIA（`aria-expanded`, `aria-haspopup="listbox"`）、フォーカスリング表示 | src/components/login/language-selector.test.tsx
-- [ ] T018 [US2] **TDD Green**: LanguageSelector Client Component 実装（`"use client"`）。`isOpen` state でドロップダウン開閉。`useEffect` + `document.addEventListener` で外側クリック検出。Escape キーハンドラ。矢印 `transition-transform duration-150` 回転。ARIA 属性。hover `bg-white/10`。フォーカスリング `focus:outline-2 focus:outline-white/50 focus:outline-offset-2` | src/components/login/language-selector.tsx
-- [ ] T019 [US2] Header コンポーネント更新: 静的 LanguageSelector プレースホルダーをインタラクティブな LanguageSelector Client Component に差し替え | src/components/login/header.tsx
+- [x] T017 [US2] **TDD Red**: LanguageSelector コンポーネントのテスト作成。テストケース: デフォルト閉じ状態、クリックでドロップダウン表示・矢印回転、言語選択でドロップダウン閉じる、外側クリックで閉じる、Escape キーで閉じる、ARIA（`aria-expanded`, `aria-haspopup="listbox"`）、フォーカスリング表示 | src/components/login/language-selector.test.tsx
+- [x] T018 [US2] **TDD Green**: LanguageSelector Client Component 実装（`"use client"`）。`isOpen` state でドロップダウン開閉。`useEffect` + `document.addEventListener` で外側クリック検出。Escape キーハンドラ。矢印 `transition-transform duration-150` 回転。ARIA 属性。hover `bg-white/10`。フォーカスリング `focus:outline-2 focus:outline-white/50 focus:outline-offset-2` | src/components/login/language-selector.tsx
+- [x] T019 [US2] Header コンポーネント更新: 静的 LanguageSelector プレースホルダーをインタラクティブな LanguageSelector Client Component に差し替え | src/components/login/header.tsx
 
 **Checkpoint**: US1 + US2 完了 — ログイン機能 + 言語セレクター UI 動作確認可能
 
@@ -113,7 +113,7 @@
 
 **Purpose**: アニメーション・トランジション追加、品質確認
 
-- [ ] T020 [P] design-style.md の Animation & Transitions テーブルに基づくアニメーション追加: ボタンホバー `transition-colors duration-150 ease-in-out`、ドロップダウン矢印回転 `transition-transform duration-150`、ローディングスピナー `animate-spin`、disabled toggle `transition-opacity duration-200` | src/components/login/login-button.tsx, src/components/login/language-selector.tsx
+- [x] T020 [P] design-style.md の Animation & Transitions テーブルに基づくアニメーション追加（Phase 3/4 実装時に同時対応済み）: ボタンホバー `transition-colors duration-150 ease-in-out`、ドロップダウン矢印回転 `transition-transform duration-150`、ローディングスピナー `animate-spin`、disabled toggle `transition-opacity duration-200` | src/components/login/login-button.tsx, src/components/login/language-selector.tsx
 - [ ] T021 [P] クロスブラウザ検証（Chrome, Firefox, Safari）。レスポンシブ確認（mobile < 640px, tablet 640-1023px, desktop >= 1024px） | -
 - [ ] T022 Lighthouse パフォーマンス監査。背景画像 WebP 最適化確認、フォント読み込み最適化確認 | -
 
