@@ -21,7 +21,15 @@
 
 **Purpose**: プロジェクト初期設定。アセット取得とテストフレームワークのセットアップ
 
-- [ ] T001 Figma から `get_media_files` でメディアファイルをダウンロードし `public/images/` と `public/icons/` に配置 | public/images/, public/icons/
+- [ ] T001 Figma からメディアファイルをダウンロードし `public/` に配置。以下のファイルを取得すること: | public/images/, public/icons/
+  - `get_media_files(fileKey: "9ypp4enmFmdK3YAFJLIu6C", frameId: "662:14387")` で5件のメディアを取得:
+    - `MM_MEDIA_Logo` (nodeId: `I662:14391;178:1033;178:1030`, PNG) → `public/icons/logo.png`
+    - `MM_MEDIA_VN` (nodeId: `I662:14391;186:1696;186:1821;186:1709`, SVG) → `public/icons/flag-vn.svg`
+    - `MM_MEDIA_Down` (nodeId: `I662:14391;186:1696;186:1821;186:1441`, SVG) → `public/icons/chevron-down.svg`
+    - `MM_MEDIA_Root Further Logo` (nodeId: `2939:9548`, PNG) → `public/images/root-further-logo.png`
+    - `MM_MEDIA_Google` (nodeId: `I662:14426;186:1766`, SVG) → `public/icons/google.svg`
+  - `get_figma_image(fileKey: "9ypp4enmFmdK3YAFJLIu6C", nodeIds: ["662:14388"], scale: 2)` で背景キービジュアル画像を取得 → `public/images/keyvisual.webp` に保存（WebP変換推奨）
+  - ディレクトリ作成: `mkdir -p public/images public/icons`
 - [ ] T002 [P] Vitest + テストライブラリの devDependencies 追加（vitest, @testing-library/react, @testing-library/jest-dom, @vitejs/plugin-react, jsdom）。`test` / `test:watch` スクリプト追加 | package.json
 - [ ] T003 [P] Vitest 設定ファイル作成（@vitejs/plugin-react, jsdom 環境, `@/` パスエイリアス, setupFiles に jest-dom） | vitest.config.ts
 
@@ -60,10 +68,10 @@
 ### Frontend (US1)
 
 - [ ] T012 [P] [US1] **TDD Red**: LoginButton コンポーネントのテスト作成。テストケース: ボタン表示・クリックで `signInWithOAuth` 呼び出し、`redirectTo` が callback URL に含まれる、クリック後 `isLoading` で disabled、`error` props でエラーメッセージ表示、次のクリックでエラークリア、ARIA 属性（`aria-label`, `aria-busy`, `aria-disabled`）、エラー `role="alert"` | src/components/login/login-button.test.tsx
-- [ ] T013 [P] [US1] Header コンポーネント作成（Server Component）。ロゴ + 静的 LanguageSelector（VN ラベル + 国旗 + 矢印の見た目のみ、クリックハンドラなし）。レスポンシブ: mobile `px-4` → tablet `sm:px-12` → desktop `lg:px-36`。`fixed top-0 w-full h-20 z-50 bg-[#0B0F12]/80` | src/components/login/header.tsx
+- [ ] T013 [P] [US1] Header コンポーネント作成（Server Component）。ロゴ（`/icons/logo.png` 52x48px）+ 静的 LanguageSelector（国旗 `/icons/flag-vn.svg` + "VN" テキスト + 矢印 `/icons/chevron-down.svg`、見た目のみ、クリックハンドラなし）。レスポンシブ: mobile `px-4` → tablet `sm:px-12` → desktop `lg:px-36`。`fixed top-0 w-full h-20 z-50 bg-[#0B0F12]/80` | src/components/login/header.tsx
 - [ ] T014 [P] [US1] Footer コンポーネント作成（Server Component）。著作権テキスト「Bản quyền thuộc về Sun* © 2025」。`border-t border-[#2E3940]`、Montserrat Alternates 16px/24px bold white center。レスポンシブパディング: mobile `px-4 py-6` → tablet `sm:px-12 sm:py-8` → desktop `lg:px-[90px] lg:py-10` | src/components/login/footer.tsx
-- [ ] T015 [US1] **TDD Green**: LoginButton Client Component 実装（`"use client"`）。`signInWithOAuth({ provider: 'google', options: { redirectTo: \`${origin}/auth/callback?next=${encodeURIComponent(redirectTo)}\` } })`。`isLoading` state で disabled + スピナー。props `error` / `errorDescription` でエラー表示。次のクリックでエラークリア。Google アイコン + テキスト + ARIA 属性 | src/components/login/login-button.tsx
-- [ ] T016 [US1] ログインページ作成（Server Component）。`await searchParams` で `redirectTo` / `error` / `error_description` 取得。`validateRedirect(redirectTo)` でサーバーサイドバリデーション。セッション確認→認証済みなら `redirect('/')`。背景画像（CSS background cover）+ 左グラデーション + 下グラデーション + Header + ヒーローセクション（ROOT FURTHER ロゴ + 説明テキスト + LoginButton）+ Footer。モバイルファースト responsive layout | src/app/(auth)/login/page.tsx
+- [ ] T015 [US1] **TDD Green**: LoginButton Client Component 実装（`"use client"`）。`signInWithOAuth({ provider: 'google', options: { redirectTo: \`${origin}/auth/callback?next=${encodeURIComponent(redirectTo)}\` } })`。`isLoading` state で disabled + スピナー。props `error` / `errorDescription` でエラー表示。次のクリックでエラークリア。Google アイコン（`/icons/google.svg` 24x24px）+ テキスト + ARIA 属性 | src/components/login/login-button.tsx
+- [ ] T016 [US1] ログインページ作成（Server Component）。`await searchParams` で `redirectTo` / `error` / `error_description` 取得。`validateRedirect(redirectTo)` でサーバーサイドバリデーション。セッション確認→認証済みなら `redirect('/')`。背景画像（`/images/keyvisual.webp` を CSS `background: url(...) center/cover no-repeat`）+ 左グラデーション（`linear-gradient(90deg, #00101A 0%, #00101A 25.41%, transparent 100%)`）+ 下グラデーション（`linear-gradient(0deg, #00101A 22.48%, transparent 51.74%)`）+ Header + ヒーローセクション（ROOT FURTHER ロゴ `/images/root-further-logo.png` 451x200px + 説明テキスト + LoginButton）+ Footer。モバイルファースト responsive layout | src/app/(auth)/login/page.tsx
 
 **Checkpoint**: US1 完了 — Google OAuth ログイン、セッション作成、リダイレクトバック、エラー表示が動作確認可能
 
