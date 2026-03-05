@@ -177,3 +177,7 @@ momorph upload testcases .momorph/testcases/xxx/yyy.csv
 # Upload spec CSV files to MoMorph server
 momorph upload specs .momorph/specs/xxx/yyy.csv
 ```
+
+## Claude Worktree
+
+- Always create symlink `.env`, `.env.development` files and `supabase/images` folder from `.claude/worktrees` to the project root folder.
