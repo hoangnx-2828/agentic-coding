@@ -35,7 +35,7 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 **シナリオ1: ページ初回アクセス**
 - Given: ユーザーがログイン済みである
 - When: ホームページにアクセスする
-- Then: ヒーローセクションに「ROOT FURTHER」ロゴ、カウントダウンタイマー、イベント情報（時間: 18h30、場所: Nhà hát nghệ thuật quân đội）が表示される
+- Then: ヒーローセクションに「ROOT FURTHER」ロゴ、カウントダウンタイマー、イベント情報（日時: 26/12/2025、場所: Âu Cơ Art Center）が表示される
 
 **シナリオ2: カウントダウン表示**
 - Given: イベント開始日時が環境変数で設定されている（ISO-8601形式）
@@ -182,17 +182,17 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 - When: 未読通知がある
 - Then: ベルアイコンの右上に赤いバッジドット（8x8px）が常に表示される
 
-**シナリオ2b: 通知パネル開閉**
+**シナリオ3: 通知パネル開閉**
 - Given: ヘッダーが表示されている
 - When: ベルアイコンをクリックする
 - Then: 通知パネルがオーバーレイで開く
 
-**シナリオ2c: ドロップダウン閉じ動作**
+**シナリオ4: ドロップダウン閉じ動作**
 - Given: 通知パネル・プロフィールメニュー・言語メニューのいずれかが開いている
 - When: メニュー外をクリックする、またはEscキーを押す
 - Then: メニューが閉じ、トリガー要素にフォーカスが戻る
 
-**シナリオ3: 言語切替**
+**シナリオ5: 言語切替**
 - Given: ヘッダーが表示されている
 - When: 言語ボタン（VN）をクリックする
 - Then: 言語選択メニューが表示される（VN / EN）。選択後、URLクエリパラメータが更新され（`?lang=vi` または `?lang=en`）、全ページの全テキストが選択言語に切り替わる
@@ -267,7 +267,7 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 | **B: ヒーロー/キービジュアル** | | | |
 | 3.5 | Keyvisual | `2167:9027` | ヒーロー全体（背景画像+グラデーションオーバーレイ、1512x1392px） |
 | B1 | Countdown | `2167:9035` | カウントダウンタイマーセクション |
-| B1.2 | ComingSoon | `2167:9036` | 「Coming soon」テキスト（イベント後非表示） |
+| B1.2 | ComingSoon | `2167:9036` | 「Coming soon」テキスト（イベント後非表示）※Figma上は「Comming soon」と表記されているがタイポの可能性。実装時は正しい英語「Coming soon」を使用 |
 | B1.3 | Timer | `2167:9037` | DAYS/HOURS/MINUTESタイマー（429x128px） |
 | B1.3.1 | Days | `2167:9038` | 日数カウントダウンタイル（116x128px） |
 | B1.3.2 | Hours | `2167:9043` | 時間カウントダウンタイル |
@@ -335,9 +335,9 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 | フィールド | 型 | 説明 | ソース |
 |---|---|---|---|
 | eventTargetDate | datetime (ISO-8601) | イベント開始日時 | 環境変数 |
-| eventTime | string | イベント時刻表示 | 静的「18h30」 |
-| eventVenue | string | イベント会場 | 静的「Nhà hát nghệ thuật quân đội」 |
-| livestreamNote | string | 配信情報 | 静的 |
+| eventDate | string | イベント日付表示 | 静的「26/12/2025」 |
+| eventVenue | string | イベント会場 | 静的「Âu Cơ Art Center」 |
+| livestreamNote | string | 配信情報 | 静的「Tường thuật trực tiếp qua sóng Livestream」 |
 | awards | Award[] | 賞カテゴリ一覧 | API/静的 |
 | awards[].title | string | 賞名 | - |
 | awards[].description | string | 賞の説明（1〜2行） | - |
@@ -425,7 +425,7 @@ Sun* Annual Awards 2025 イベントのメインランディングページ。�
 | 遷移元 | アクション | 遷移先 |
 |---|---|---|
 | ロゴ (Header/Footer) | クリック | ページ先頭へスクロール |
-| Nav「About SAA 2025」 | クリック | About SAA 2025ページ |
+| Nav「About SAA 2025」 | クリック | Homepage SAA（= About SAA 2025ページ。既にホームページ上の場合はページ先頭へスクロール） |
 | Nav「Awards Information」 | クリック | Awards Informationページ |
 | Nav「Sun* Kudos」 | クリック | Sun* Kudosページ |
 | CTAボタン「ABOUT AWARDS」 | クリック | Awards Informationページ |

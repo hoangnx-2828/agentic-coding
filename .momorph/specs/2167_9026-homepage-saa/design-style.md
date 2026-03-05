@@ -108,7 +108,7 @@
 | サイズ | 1512 × 80px |
 | レイアウト | flex row, justify: space-between, align: center |
 | パディング | 12px 144px |
-| 背景 | `rgba(16, 20, 23, 0.80)` |
+| 背景 | `rgba(16, 20, 23, 0.80)` + `backdrop-filter: blur(10px)` |
 | ポジション | fixed (上部固定) |
 
 **ロゴ (A1.1)** - Node: `I2167:9091;178:1033`
@@ -300,6 +300,7 @@
 | 外側サイズ | 1224 × 500px |
 | 内部コンテナ | 1120 × 500px |
 | 内部レイアウト | 左側テキスト(457px) + 右側背景画像(残り幅) |
+| パディング | 46px 52px（推定: (1224-1120)/2 = 52px水平、(500-408)/2 ≈ 46px垂直） |
 | 背景 | 画像アセット (`#0F0F0F` フォールバック) |
 | 配置 | コンテンツを左寄せ、画像は右側に配置 |
 
@@ -474,7 +475,7 @@
 
 | Figma Node ID | コンポーネント | 主なCSSプロパティ |
 |---|---|---|
-| `2167:9091` | Header | `position:fixed; backdrop-filter:blur; bg:rgba(16,20,23,0.8)` |
+| `2167:9091` | Header | `position:fixed; backdrop-filter:blur(10px); bg:rgba(16,20,23,0.8)` |
 | `2167:9027` | HeroSection | `background-image; position:relative` |
 | `2167:9029` | HeroOverlay | `background:linear-gradient(12deg,...)` |
 | `2167:9035` | CountdownTimer | `display:flex; gap:40px` |
