@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "beads": {
+      "command": "beads-mcp"
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "momorph": {
+      "headers": {
+        "x-github-token": "<github_access_token>"
+      },
+      "type": "http",
+      "url": "https://mcp.momorph.ai/mcp"
+    },
+    "playwright": {
+      "args": ["@playwright/mcp@0.0.37"],
+      "command": "npx",
+      "type": "stdio"
+    },
+    "testViewpoints": {
+      "type": "http",
+      "url": "https://test-viewpoints-mcp.sun-asterisk.ai/mcp"
+    }
+  }
+}
