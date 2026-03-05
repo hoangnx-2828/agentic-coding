@@ -28,13 +28,13 @@ export function AwardCard({ category }: AwardCardProps) {
   return (
     <section
       id={`award-${category.id}`}
-      className="flex w-full flex-col gap-10 lg:gap-20"
+      className="flex w-full flex-col gap-10 lg:flex-row lg:gap-20"
     >
       <AwardImage
         src={category.imageUrl}
         alt={`${category.name} 賞アイコン`}
       />
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-1 flex-col gap-6">
         <div className="flex items-center gap-3">
           <TargetIcon
             width={20}
