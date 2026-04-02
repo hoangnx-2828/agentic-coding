@@ -1,0 +1,34 @@
+Section,TC_ID,Page_Name,Category,Sub_Category,Sub_Sub_Category,Test_Objective,Precondition,Test_Data,Steps,Expected_Result,Specs,Priority,Testcase_Type,Test_Result,Executed_Date,Tester,Note
+ACCESSING,TC_LOGIN_ACC_001,Login,Check access permission,Direct URL access,Unauthenticated user,Verify unauthenticated user can access Login page via direct URL,User is not logged in and browser is open,URL: /login,"1. Open browser
+2. Navigate to Login page URL",Login page displayed with Header and Hero section and Login button and Footer,Yes,High,Access control and security,,,,
+ACCESSING,TC_LOGIN_ACC_002,Login,Check access permission,Direct URL access,Authenticated user,Verify authenticated user accessing Login page is redirected,User is already logged in via Google account,URL: /login,"1. Login with Google account
+2. Navigate to Login page URL",User redirected to main page,Yes,High,Access control and security,,,,
+ACCESSING,TC_LOGIN_ACC_003,Login,Check authentication,Google OAuth,Redirect to Google login,Verify clicking LOGIN With Google redirects to Google authentication,User is on Login page and not logged in,Google account credentials,"1. Navigate to Login page
+2. Click ""LOGIN With Google"" button",Google OAuth authentication screen displayed,Yes,High,Access control and security,,,,
+GUI,TC_LOGIN_GUI_001,Login,Check layout,Screen-wide layout,Overall structure,Verify overall layout and key visual elements of Login page,User navigated to Login page,,"1. Open Login page
+2. Observe overall structure from top to bottom","Header displayed at top with Logo (top-left) and Language selector 'VN' with flag icon (top-right)
+Hero section centered with Key Visual background and 'ROOT FURTHER' title and description text and 'LOGIN With Google' button with Google icon
+Footer displayed at bottom with 'Bản quyền thuộc về Sun* © 2025'",Yes,High,User interface,,,,
+GUI,TC_LOGIN_GUI_002,Login,Initialize,Language selector (A.2),Default value/state,Verify default language displayed is VN,User navigated to Login page,,"1. Open Login page
+2. Observe Language selector in Header",Language selector shows 'VN' with flag icon and chevron arrow by default,Yes,Medium,User interface,,,,
+FUNCTION,TC_LOGIN_FUN_001,Login,Check component interaction,LOGIN With Google button (B.3),Click,Verify clicking LOGIN With Google initiates Google OAuth flow,User is on Login page and not logged in,Valid Google account,"1. Navigate to Login page
+2. Click ""LOGIN With Google"" button
+3. Complete Google authentication
+4. Verify redirect","Google OAuth flow initiated
+After successful authentication user redirected to main page",Yes,High,Normal_Login,,,,
+FUNCTION,TC_LOGIN_FUN_002,Login,Check component interaction,LOGIN With Google button (B.3),Hover,Verify hover effect on LOGIN With Google button,User is on Login page,,"1. Navigate to Login page
+2. Hover mouse over ""LOGIN With Google"" button",Button shows elevation effect / shadow on hover,Yes,Medium,Normal_Login,,,,
+FUNCTION,TC_LOGIN_FUN_003,Login,Check state transition,LOGIN With Google button (B.3),Enabled -> Disabled (processing),Verify button becomes disabled with loading indicator during processing,User is on Login page and clicked LOGIN With Google,Valid Google account,"1. Navigate to Login page
+2. Click ""LOGIN With Google"" button
+3. Observe button state during processing","Button becomes disabled (dimmed appearance)
+Loading indicator displayed
+Button does not respond to clicks during processing",Yes,High,Normal_Login,,,,
+FUNCTION,TC_LOGIN_FUN_004,Login,Check component interaction,Language selector (A.2),Click,Verify clicking Language selector opens language dropdown,User is on Login page,,"1. Navigate to Login page
+2. Click Language selector ""VN""",Language dropdown menu opened,Yes,Medium,Normal_Others,,,,
+FUNCTION,TC_LOGIN_FUN_005,Login,Check component interaction,Language selector (A.2),Hover,Verify hover effect on Language selector,User is on Login page,,"1. Navigate to Login page
+2. Hover mouse over Language selector ""VN""",Highlight effect displayed and cursor changes,Yes,Low,Normal_Others,,,,
+FUNCTION,TC_LOGIN_FUN_006,Login,Check navigation behavior,LOGIN With Google button (B.3),Google OAuth flow success,Verify successful Google login navigates to main page,User is on Login page and has valid Google account,Valid registered Google account,"1. Navigate to Login page
+2. Click ""LOGIN With Google""
+3. Select/confirm Google account
+4. Wait for authentication to complete","User authenticated successfully
+User redirected to main page/dashboard",Yes,High,Normal_Login,,,,

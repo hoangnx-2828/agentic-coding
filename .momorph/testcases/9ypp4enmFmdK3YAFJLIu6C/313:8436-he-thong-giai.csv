@@ -1,0 +1,64 @@
+Section,TC_ID,Page_Name,Category,Sub_Category,Sub_Sub_Category,Test_Objective,Precondition,Test_Data,Steps,Expected_Result,Specs,Priority,Testcase_Type,Test_Result,Executed_Date,Tester,Note
+ACCESSING,TC_HTG_ACC_001,Hệ thống giải,Check access permission,Direct URL access,Authenticated user,Verify authenticated user can access Hệ thống giải page via direct URL,User is logged in to SAA system,URL: /he-thong-giai,"1. Log in to SAA system
+2. Navigate to /he-thong-giai",Hệ thống giải page displayed successfully,Yes,High,Access control and security,,,,
+ACCESSING,TC_HTG_ACC_002,Hệ thống giải,Check access permission,Direct URL access,Unauthenticated user,Verify unauthenticated user is redirected to login page,User is not logged in or session expired,URL: /he-thong-giai,"1. Open browser (not logged in)
+2. Navigate to /he-thong-giai
+3. Observe redirect behavior",User redirected to login page,Yes,High,Access control and security,,,,
+ACCESSING,TC_HTG_ACC_003,Hệ thống giải,Check navigation path,From Homepage SAA,Via menu/link,Verify user can navigate to Hệ thống giải from Homepage SAA,User is logged in and on Homepage SAA,Homepage SAA URL,"1. Navigate to Homepage SAA
+2. Click link/menu to Hệ thống giải
+3. Verify page loads",Hệ thống giải page displayed,Yes,Medium,Access control and security,,,,
+GUI,TC_HTG_GUI_001,Hệ thống giải,Check layout,Screen-wide layout,Overall structure,"Verify overall screen layout including Keyvisual banner, title section, menu list, award cards, and Sun* Kudos block",User is logged in and on Hệ thống giải page,,"1. Navigate to Hệ thống giải page
+2. Observe Keyvisual banner at top (1200x871px, cover crop)
+3. Verify title section: 'Sun* annual awards 2025' (subtitle) and 'Hệ thống giải thưởng SAA 2025' (main title, yellow)
+4. Verify left column: Menu list with 6 items (Top Talent, Top Project, Top Project Leader, Best Manager, Signature 2025 - Creator, MVP) with icons
+5. Verify right/main area: 6 award cards each showing image/icon + title + description + quantity + prize value
+6. Verify Sun* Kudos block at bottom with 'Phong trào ghi nhận', 'Sun* Kudos', description, illustration, 'Chi tiết' button
+7. Verify Keyvisual alt text 'Keyvisual Sun* Annual Award 2025'","Keyvisual banner displayed at top
+Title section visible below banner
+Menu list in left column with 6 items and icons
+6 award cards in main area with image/icon, title, description, quantity, prize value
+Sun* Kudos block at bottom with 'Chi tiết' button
+Active menu indicator: yellow + underline",Yes,High,User interface,,,,
+GUI,TC_HTG_GUI_002,Hệ thống giải,Initialize,Menu list,Default value/state,Verify menu list default active state on page load,User navigates to Hệ thống giải page,,"1. Navigate to Hệ thống giải page
+2. Observe menu list in left column
+3. Check which item has active indicator (yellow + underline)",First menu item displayed with active indicator (yellow + underline) by default,Yes,Medium,User interface,,,,
+FUNCTION,TC_HTG_FUN_001,Hệ thống giải,Check component interaction,Menu list - Top Talent,Click,Verify clicking 'Top Talent' scrolls to Top Talent card and sets active state,User is on Hệ thống giải page,,"1. Navigate to Hệ thống giải page
+2. Click 'Top Talent' in menu list
+3. Observe scroll behavior and active indicator","Page scrolls to Top Talent card (D.1)
+'Top Talent' menu item becomes active (yellow + underline)",Yes,High,Normal_Others,,,,
+FUNCTION,TC_HTG_FUN_002,Hệ thống giải,Check component interaction,Menu list - Top Project,Click,Verify clicking 'Top Project' scrolls to Top Project card and sets active state,User is on Hệ thống giải page,,"1. Navigate to Hệ thống giải page
+2. Click 'Top Project' in menu list
+3. Observe scroll behavior and active indicator","Page scrolls to Top Project card (D.2)
+'Top Project' menu item becomes active (yellow + underline)",Yes,High,Normal_Others,,,,
+FUNCTION,TC_HTG_FUN_003,Hệ thống giải,Check component interaction,Menu list - Top Project Leader,Click,Verify clicking 'Top Project Leader' scrolls to Top Project Leader card and sets active state,User is on Hệ thống giải page,,"1. Navigate to Hệ thống giải page
+2. Click 'Top Project Leader' in menu list
+3. Observe scroll behavior and active indicator","Page scrolls to Top Project Leader card (D.3)
+'Top Project Leader' becomes active (yellow + underline)",Yes,High,Normal_Others,,,,
+FUNCTION,TC_HTG_FUN_004,Hệ thống giải,Check component interaction,Menu list - Best Manager,Click,Verify clicking 'Best Manager' scrolls to Best Manager card and sets active state,User is on Hệ thống giải page,,"1. Navigate to Hệ thống giải page
+2. Click 'Best Manager' in menu list
+3. Observe scroll behavior and active indicator","Page scrolls to Best Manager card (D.4)
+'Best Manager' becomes active (yellow + underline)",Yes,High,Normal_Others,,,,
+FUNCTION,TC_HTG_FUN_005,Hệ thống giải,Check component interaction,"Menu list - Signature 2025 - Creator",Click,Verify clicking 'Signature 2025 - Creator' scrolls to Signature 2025 card and sets active state,User is on Hệ thống giải page,,"1. Navigate to Hệ thống giải page
+2. Click 'Signature 2025 - Creator' in menu list
+3. Observe scroll behavior and active indicator","Page scrolls to Signature 2025 - Creator card (D.5)
+'Signature 2025 - Creator' becomes active (yellow + underline)",Yes,High,Normal_Others,,,,
+FUNCTION,TC_HTG_FUN_006,Hệ thống giải,Check component interaction,Menu list - MVP,Click,Verify clicking 'MVP' scrolls to MVP card and sets active state,User is on Hệ thống giải page,,"1. Navigate to Hệ thống giải page
+2. Click 'MVP' in menu list
+3. Observe scroll behavior and active indicator","Page scrolls to MVP card (D.6)
+'MVP' becomes active (yellow + underline)",Yes,High,Normal_Others,,,,
+FUNCTION,TC_HTG_FUN_007,Hệ thống giải,Check component interaction,Menu list,Hover,Verify hovering over menu items highlights them,User is on Hệ thống giải page,,"1. Navigate to Hệ thống giải page
+2. Hover over 'Top Talent' menu item
+3. Observe highlight effect
+4. Move mouse to 'Top Project'
+5. Observe highlight effect","Hovered menu item is highlighted
+Previous item returns to normal state",Yes,Medium,Normal_Others,,,,
+FUNCTION,TC_HTG_FUN_008,Hệ thống giải,Check state transition,Menu list item,Inactive -> Active,"Verify menu item transitions from inactive to active when clicked, and previously active item becomes inactive",User is on Hệ thống giải page with 'Top Talent' active,,"1. Observe 'Top Talent' is active (yellow + underline)
+2. Click 'Best Manager' in menu list
+3. Observe state changes","'Top Talent' becomes inactive (no highlight)
+'Best Manager' becomes active (yellow + underline)",Yes,High,Normal_Others,,,,
+FUNCTION,TC_HTG_FUN_009,Hệ thống giải,Check component interaction,Nút 'Chi tiết',Click,Verify clicking 'Chi tiết' button navigates to Sun* Kudos page,User is on Hệ thống giải page,,"1. Scroll to Sun* Kudos block
+2. Click 'Chi tiết' button
+3. Verify destination page",Sun* Kudos page opened with correct URL,Yes,High,Normal_Others,,,,
+FUNCTION,TC_HTG_FUN_010,Hệ thống giải,Check component interaction,Nút 'Chi tiết',Hover,Verify hovering over 'Chi tiết' button shows hover effect,User is on Hệ thống giải page,,"1. Scroll to Sun* Kudos block
+2. Hover over 'Chi tiết' button
+3. Observe hover effect",Button displays light hover/elevation effect,Yes,Low,Normal_Others,,,,
