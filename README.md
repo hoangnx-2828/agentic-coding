@@ -169,18 +169,15 @@ Screen spec trên server chính là nguồn thông tin gốc (source of truth) c
 
 ```mermaid
 flowchart LR
-    A["/momorph.constitution"] --> B["/momorph.specify"]
-    B --> C["/momorph.reviewspecify"]
-    C -->|"2-3 lần"| C
-    C --> D["/momorph.plan"]
-    D --> E["/momorph.reviewplan"]
-    E -->|"2-3 lần"| E
-    E --> F["/momorph.tasks"]
-    F --> G["/momorph.implement"]
-    G -->|"fix bug"| G
-
-    style A fill:#4CAF50,color:#fff
-    style G fill:#2196F3,color:#fff
+    A["constitution"] --> B["specify"]
+    B --> C["reviewspecify"]
+    C -->|2-3 lần| C
+    C --> D["plan"]
+    D --> E["reviewplan"]
+    E -->|2-3 lần| E
+    E --> F["tasks"]
+    F --> G["implement"]
+    G -->|fix bug| G
 ```
 
 Sau khi đã có screen spec trên MoMorph server, sử dụng các slash commands trong AI agent để generate code:

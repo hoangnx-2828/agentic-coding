@@ -169,18 +169,15 @@ Screen specs on the server are the source of truth for the entire code generatio
 
 ```mermaid
 flowchart LR
-    A["/momorph.constitution"] --> B["/momorph.specify"]
-    B --> C["/momorph.reviewspecify"]
-    C -->|"2-3 times"| C
-    C --> D["/momorph.plan"]
-    D --> E["/momorph.reviewplan"]
-    E -->|"2-3 times"| E
-    E --> F["/momorph.tasks"]
-    F --> G["/momorph.implement"]
-    G -->|"fix bugs"| G
-
-    style A fill:#4CAF50,color:#fff
-    style G fill:#2196F3,color:#fff
+    A["constitution"] --> B["specify"]
+    B --> C["reviewspecify"]
+    C -->|2-3 times| C
+    C --> D["plan"]
+    D --> E["reviewplan"]
+    E -->|2-3 times| E
+    E --> F["tasks"]
+    F --> G["implement"]
+    G -->|fix bugs| G
 ```
 
 Once screen specs are available on the MoMorph server, use slash commands in your AI agent to generate code:
