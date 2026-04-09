@@ -167,6 +167,22 @@ Figma プロジェクトを使って実践します:
 
 #### MoMorph でのコード生成ワークフロー
 
+```mermaid
+flowchart LR
+    A["/momorph.constitution"] --> B["/momorph.specify"]
+    B --> C["/momorph.reviewspecify"]
+    C -->|"2〜3回"| C
+    C --> D["/momorph.plan"]
+    D --> E["/momorph.reviewplan"]
+    E -->|"2〜3回"| E
+    E --> F["/momorph.tasks"]
+    F --> G["/momorph.implement"]
+    G -->|"バグ修正"| G
+
+    style A fill:#4CAF50,color:#fff
+    style G fill:#2196F3,color:#fff
+```
+
 MoMorph サーバーに Screen Spec が用意できたら、AI エージェントのスラッシュコマンドを使用してコードを生成します:
 
 1. **`/momorph.constitution`** — プロジェクトのコーディング規約と規則を初期化します。このコマンドはワークフロー開始時に一度だけ実行し、AI Agent がコード生成全体を通じて遵守すべき開発ルールを確立します。

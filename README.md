@@ -167,6 +167,22 @@ Screen spec trên server chính là nguồn thông tin gốc (source of truth) c
 
 #### Quy trình generate code với MoMorph
 
+```mermaid
+flowchart LR
+    A["/momorph.constitution"] --> B["/momorph.specify"]
+    B --> C["/momorph.reviewspecify"]
+    C -->|"2-3 lần"| C
+    C --> D["/momorph.plan"]
+    D --> E["/momorph.reviewplan"]
+    E -->|"2-3 lần"| E
+    E --> F["/momorph.tasks"]
+    F --> G["/momorph.implement"]
+    G -->|"fix bug"| G
+
+    style A fill:#4CAF50,color:#fff
+    style G fill:#2196F3,color:#fff
+```
+
 Sau khi đã có screen spec trên MoMorph server, sử dụng các slash commands trong AI agent để generate code:
 
 1. **`/momorph.constitution`** — Khởi tạo coding standards và conventions cho project. Đây là command hầu như bạn chỉ cần dùng một lần ở đầu quy trình để thiết lập các quy tắc phát triển mà AI Agent cần tuân thủ xuyên suốt quá trình generate code sau này.

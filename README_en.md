@@ -167,6 +167,22 @@ Screen specs on the server are the source of truth for the entire code generatio
 
 #### Code generation workflow with MoMorph
 
+```mermaid
+flowchart LR
+    A["/momorph.constitution"] --> B["/momorph.specify"]
+    B --> C["/momorph.reviewspecify"]
+    C -->|"2-3 times"| C
+    C --> D["/momorph.plan"]
+    D --> E["/momorph.reviewplan"]
+    E -->|"2-3 times"| E
+    E --> F["/momorph.tasks"]
+    F --> G["/momorph.implement"]
+    G -->|"fix bugs"| G
+
+    style A fill:#4CAF50,color:#fff
+    style G fill:#2196F3,color:#fff
+```
+
 Once screen specs are available on the MoMorph server, use slash commands in your AI agent to generate code:
 
 1. **`/momorph.constitution`** — Initialize coding standards and conventions for the project. This is a command you typically only need to run once at the beginning of the workflow to establish the development rules that the AI Agent must follow throughout the code generation process.
