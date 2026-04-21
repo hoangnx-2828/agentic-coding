@@ -7,7 +7,7 @@
 
 ## Overview
 - **Priority:** Critical
-- **Status:** Pending
+- **Status:** Completed
 - **Description:** Download required media assets from Figma, create homepage translations, add countdown env var.
 
 ## Key Insights
@@ -61,14 +61,14 @@
 5. **Update `.env.local.example`** — add `NEXT_PUBLIC_EVENT_START_TIME=2025-12-31T18:30:00+07:00`
 
 ## Todo List
-- [ ] Download award card images (6 cards) from Figma
-- [ ] Download award name images (6) from Figma
-- [ ] Download kudos section assets from Figma
-- [ ] Download Root Further text images from Figma
-- [ ] Create `src/locales/vi/homepage.json`
-- [ ] Create `src/locales/en/homepage.json`
-- [ ] Update `.env.local.example` with EVENT_START_TIME
-- [ ] Verify all assets load correctly
+- [x] Download award card images (6 cards) from Figma
+- [x] Download award name images (6) from Figma
+- [x] Download kudos section assets from Figma
+- [x] Download Root Further text images from Figma
+- [x] Create `src/locales/vi/homepage.json`
+- [x] Create `src/locales/en/homepage.json`
+- [x] Update `.env.local.example` with EVENT_START_TIME
+- [x] Verify all assets load correctly
 
 ## Success Criteria
 - All media assets present in `public/images/`

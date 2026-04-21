@@ -1,5 +1,5 @@
 ---
-status: in-progress
+status: completed
 created: 2026-04-21
 blockedBy: []
 blocks: []
@@ -34,12 +34,12 @@ Implement the `/` homepage for SAA 2025 matching Figma design 100%. Includes hea
 
 | # | Phase | Status | Priority | Effort |
 |---|-------|--------|----------|--------|
-| 1 | [Assets & i18n Setup](./phase-01-assets-i18n.md) | pending | critical | S |
-| 2 | [Header & Profile Dropdown](./phase-02-header-profile-dropdown.md) | pending | critical | L |
-| 3 | [Hero & Countdown](./phase-03-hero-countdown.md) | pending | critical | L |
-| 4 | [Awards Section](./phase-04-awards-section.md) | pending | high | M |
-| 5 | [Sun* Kudos, Footer & Widget](./phase-05-kudos-footer-widget.md) | pending | high | M |
-| 6 | [Page Assembly & Responsive](./phase-06-page-assembly.md) | pending | high | M |
+| 1 | [Assets & i18n Setup](./phase-01-assets-i18n.md) | completed | critical | S |
+| 2 | [Header & Profile Dropdown](./phase-02-header-profile-dropdown.md) | completed | critical | L |
+| 3 | [Hero & Countdown](./phase-03-hero-countdown.md) | completed | critical | L |
+| 4 | [Awards Section](./phase-04-awards-section.md) | completed | high | M |
+| 5 | [Sun* Kudos, Footer & Widget](./phase-05-kudos-footer-widget.md) | completed | high | M |
+| 6 | [Page Assembly & Responsive](./phase-06-page-assembly.md) | completed | high | M |
 
 ## Key Dependencies
 

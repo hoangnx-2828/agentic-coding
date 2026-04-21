@@ -9,7 +9,7 @@
 
 ## Overview
 - **Priority:** Critical
-- **Status:** Pending
+- **Status:** Completed
 - **Description:** Refactor header for homepage with full navigation, notification bell, account button, and role-based profile dropdown.
 
 ## Key Insights
@@ -79,13 +79,13 @@ header.tsx (server) — gets user + role from Supabase
    - Wrap in `<Link>` from next/link
 
 ## Todo List
-- [ ] Refactor header.tsx with full nav layout
-- [ ] Implement nav links with active/hover/normal states
-- [ ] Create notification-button.tsx (placeholder)
-- [ ] Create profile-dropdown.tsx (role-based)
-- [ ] Verify header renders on homepage with auth state
-- [ ] Test dropdown open/close/keyboard behavior
-- [ ] Compile check
+- [x] Refactor header.tsx with full nav layout
+- [x] Implement nav links with active/hover/normal states
+- [x] Create notification-button.tsx (placeholder)
+- [x] Create profile-dropdown.tsx (role-based)
+- [x] Verify header renders on homepage with auth state
+- [x] Test dropdown open/close/keyboard behavior
+- [x] Compile check
 
 ## Success Criteria
 - Header matches Figma layout (logo left, nav center, controls right)

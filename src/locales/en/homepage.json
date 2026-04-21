@@ -1,0 +1,100 @@
+{
+	"nav": {
+		"aboutSaa": "About SAA 2025",
+		"awardsInfo": "Award Information",
+		"kudos": "Sun* Kudos",
+		"standards": "Standards"
+	},
+	"hero": {
+		"comingSoon": "Coming soon"
+	},
+	"countdown": {
+		"days": "DAYS",
+		"hours": "HOURS",
+		"minutes": "MINUTES"
+	},
+	"eventInfo": {
+		"timeLabel": "Time:",
+		"timeValue": "26/12/2025",
+		"venueLabel": "Venue:",
+		"venueValue": "Au Co Art Center",
+		"livestream": "Live broadcast via Livestream"
+	},
+	"cta": {
+		"aboutAwards": "ABOUT AWARDS",
+		"aboutKudos": "ABOUT KUDOS"
+	},
+	"rootFurther": {
+		"paragraph1": "Facing the rapid changes of the AI era and increasingly high demands from customers, Sun* has chosen a strategy of diversifying capabilities — not only striving to become elite in its field, but also aiming for a higher goal where every Sunner is a \"problem-solver\" — an expert in solving all challenges for projects, clients, and society.",
+		"paragraph2": "Inspired by the diversity of capabilities, flexible development potential, and the spirit of deep exploration for breakthroughs in the AI era, \"Root Further\" has been chosen as the official theme of the Sun* Annual Awards 2025 ceremony.",
+		"paragraph3": "Going beyond the surface meaning, \"Root Further\" is a journey where we continuously reach further, root deeper, and touch the hidden \"geological\" layers to continue existing, rising, and nurturing the ever-burning passion for creating value that defines Sun* people. Borrowing the image of roots continuously penetrating deep into the earth, powerfully weaving through each layer of \"sediment\" to absorb the finest essence, Sun* people are also \"absorbing\" nourishment from the era and market challenges to reinvent themselves daily, expanding capabilities and firmly \"rooting\" into the AI era — an entirely new, complex, and unpredictable \"geological\" layer, yet one that converges countless potentials and opportunities.",
+		"quote": "\"A tree with deep roots fears no storm\"",
+		"quoteVi": "(English Proverb)",
+		"paragraph4": "Before storms, only trees with strong enough roots can stand firm. An organization with individuals confident in their diverse capabilities, ready to create and embrace challenges, and mastering change is one that not only stands firm against volatility but also exploits every advantage and conquers the challenges of the times. More than just the name of a new chapter in organizational development, \"Root Further\" is also an encouragement for each of us to dare to believe in ourselves, dare to dig deep, unlock all potential, dare to break limits, and dare to become the most versatile and excellent version of ourselves. Because in the AI era, diverse capabilities and leveraging the power of the times are prerequisites for endurance.",
+		"paragraph5": "No one knows what hidden \"geological\" layers of mystery lie deep within the \"earth\" of the modern technology industry and market. We only know that when \"Root Further\" has become our core spirit, we will not be afraid, but rather feel excited before any uncharted territory on the journey forward. Because we always believe that within those infinite realms lie countless wonders and opportunities for growth awaiting us."
+	},
+	"awards": {
+		"caption": "Sun* annual awards 2025",
+		"title": "Awards System",
+		"subtitle": "Categories will be awarded to the TOP most outstanding individuals.",
+		"detail": "Details",
+		"items": [
+			{
+				"slug": "top-talent",
+				"title": "Top Talent",
+				"description": "Honoring the top outstanding individuals in all aspects",
+				"image": "award-bg.png",
+				"nameImage": "award-name-top-talent.png"
+			},
+			{
+				"slug": "top-project",
+				"title": "Top Project",
+				"description": "Honoring the top outstanding projects of the year",
+				"image": "award-bg.png",
+				"nameImage": "award-name-top-project.png"
+			},
+			{
+				"slug": "top-project-leader",
+				"title": "Top Project Leader",
+				"description": "Honoring the top outstanding project leaders",
+				"image": "award-bg.png",
+				"nameImage": "award-name-top-project-leader.png"
+			},
+			{
+				"slug": "best-manager",
+				"title": "Best Manager",
+				"description": "Honoring the top outstanding managers of the year",
+				"image": "award-bg.png",
+				"nameImage": "award-name-best-manager.png"
+			},
+			{
+				"slug": "signature-2025-creator",
+				"title": "Signature 2025 Creator",
+				"description": "Honoring the top individuals making special marks this year",
+				"image": "award-bg.png",
+				"nameImage": "award-name-signature-creator.png"
+			},
+			{
+				"slug": "mvp",
+				"title": "MVP",
+				"description": "Honoring the individual with the most valuable contributions",
+				"image": "award-bg.png",
+				"nameImage": "award-name-mvp.png"
+			}
+		]
+	},
+	"kudos": {
+		"label": "Recognition Movement",
+		"title": "Sun* Kudos",
+		"description": "NEW IN SAA 2025 — The activity of recognizing and thanking colleagues — taking place for the first time for all Sunners. The activity will be deployed in November 2025, encouraging Sun* people to share words of recognition and gratitude for colleagues on the system announced by the organizing committee. This will serve as material for the Heads Council to reference in the process of selecting award winners.",
+		"detail": "Details"
+	},
+	"profile": {
+		"profile": "Profile",
+		"dashboard": "Dashboard",
+		"logout": "Logout"
+	},
+	"notification": {
+		"empty": "No notifications"
+	}
+}

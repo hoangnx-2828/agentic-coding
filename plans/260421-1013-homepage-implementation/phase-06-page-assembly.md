@@ -7,7 +7,7 @@
 
 ## Overview
 - **Priority:** High
-- **Status:** Pending
+- **Status:** Completed
 - **Description:** Assemble all sections into the homepage, ensure responsive design, and verify against Figma.
 
 ## Key Insights
@@ -61,14 +61,14 @@
 5. **Lint + build check**: `pnpm lint && pnpm build`
 
 ## Todo List
-- [ ] Replace page.tsx with homepage assembly
-- [ ] Import all section components
-- [ ] Verify section ordering and spacing
-- [ ] Test responsive at mobile/tablet/desktop
-- [ ] Update login page footer if needed
-- [ ] Run `pnpm lint`
-- [ ] Run `pnpm build`
-- [ ] Visual comparison with Figma design
+- [x] Replace page.tsx with homepage assembly
+- [x] Import all section components
+- [x] Verify section ordering and spacing
+- [x] Test responsive at mobile/tablet/desktop
+- [x] Update login page footer if needed
+- [x] Run `pnpm lint`
+- [x] Run `pnpm build`
+- [x] Visual comparison with Figma design
 
 ## Success Criteria
 - Homepage renders all sections in correct order

@@ -7,7 +7,7 @@
 
 ## Overview
 - **Priority:** High
-- **Status:** Pending
+- **Status:** Completed
 - **Description:** Implement Sun* Kudos promo section, refactor footer with full navigation, and add floating widget button.
 
 ## Key Insights
@@ -51,12 +51,12 @@
    - z-index above other content
 
 ## Todo List
-- [ ] Create kudos-section.tsx with background + content layout
-- [ ] Refactor footer.tsx with variant prop (simple/full)
-- [ ] Implement full footer: logo + nav links + copyright
-- [ ] Update login page to pass `variant="simple"` to footer
-- [ ] Create widget-button.tsx (floating, placeholder menu)
-- [ ] Compile check
+- [x] Create kudos-section.tsx with background + content layout
+- [x] Refactor footer.tsx with variant prop (simple/full)
+- [x] Implement full footer: logo + nav links + copyright
+- [x] Update login page to pass `variant="simple"` to footer
+- [x] Create widget-button.tsx (floating, placeholder menu)
+- [x] Compile check
 
 ## Success Criteria
 - Kudos section matches Figma (bg image, text layout, CTA button)

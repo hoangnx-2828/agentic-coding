@@ -7,7 +7,7 @@
 
 ## Overview
 - **Priority:** Critical
-- **Status:** Pending
+- **Status:** Completed
 - **Description:** Implement hero section with keyvisual background, ROOT FURTHER branding, real-time countdown timer, event info, CTA buttons, and Root Further descriptive content.
 
 ## Key Insights
@@ -71,13 +71,13 @@ hero-section.tsx (server) — static parts + server translations
    - Simple text layout with proper typography
 
 ## Todo List
-- [ ] Create countdown-timer.tsx with real-time updates
-- [ ] Create hero-section.tsx with background + layout
-- [ ] Implement "Coming soon" conditional visibility
-- [ ] Create CTA buttons (About Awards / About Kudos)
-- [ ] Create root-further-content.tsx with text + images
-- [ ] Handle invalid/missing EVENT_START_TIME gracefully
-- [ ] Compile check
+- [x] Create countdown-timer.tsx with real-time updates
+- [x] Create hero-section.tsx with background + layout
+- [x] Implement "Coming soon" conditional visibility
+- [x] Create CTA buttons (About Awards / About Kudos)
+- [x] Create root-further-content.tsx with text + images
+- [x] Handle invalid/missing EVENT_START_TIME gracefully
+- [x] Compile check
 
 ## Success Criteria
 - Countdown displays correct remaining time from env var
