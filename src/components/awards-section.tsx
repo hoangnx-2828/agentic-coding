@@ -5,7 +5,6 @@ interface AwardItem {
 	slug: string;
 	title: string;
 	description: string;
-	image: string;
 	nameImage: string;
 }
 
@@ -14,33 +13,42 @@ export function AwardsSection() {
 	const raw = t.raw("awards.items");
 	const items: AwardItem[] = Array.isArray(raw) ? raw : [];
 
+	const row1 = items.slice(0, 3);
+	const row2 = items.slice(3, 6);
+
 	return (
-		<section className="px-6 md:px-12 xl:px-36 py-16">
-			{/* Section header */}
-			<div className="flex flex-col gap-4 mb-12">
-				<p className="text-sm uppercase tracking-widest text-text-primary-1">
+		<section className="max-w-[1224px] mx-auto w-full px-6 py-16">
+			{/* Section header — gap 16px */}
+			<div className="flex flex-col gap-4 mb-20">
+				{/* Caption — 24px, white, bold */}
+				<p className="text-2xl font-bold text-text-secondary-1 leading-8">
 					{t("awards.caption")}
 				</p>
-				<div className="h-px w-16 bg-text-primary-1" />
-				<h2 className="text-[57px] font-bold text-text-primary-1 leading-tight">
+
+				{/* Full-width divider */}
+				<div className="h-px w-full bg-divider" />
+
+				{/* Title — 57px, gold */}
+				<h2 className="text-[40px] xl:text-[57px] font-bold text-text-primary-1 leading-tight tracking-[-0.25px]">
 					{t("awards.title")}
 				</h2>
-				<p className="text-base text-text-secondary-2">
-					{t("awards.subtitle")}
-				</p>
 			</div>
 
-			{/* Card grid */}
-			<div className="grid grid-cols-2 xl:grid-cols-3 gap-6">
-				{items.map((item) => (
-					<AwardCard
-						key={item.slug}
-						slug={item.slug}
-						title={item.title}
-						description={item.description}
-						nameImage={item.nameImage}
-						detailLabel={t("awards.detail")}
-					/>
+			{/* Card grid — 2 rows, 3 per row, 80px gaps */}
+			<div className="flex flex-col gap-20">
+				{[row1, row2].map((row, rowIdx) => (
+					<div key={rowIdx} className="flex flex-wrap justify-between gap-y-20">
+						{row.map((item) => (
+							<AwardCard
+								key={item.slug}
+								slug={item.slug}
+								title={item.title}
+								description={item.description}
+								nameImage={item.nameImage}
+								detailLabel={t("awards.detail")}
+							/>
+						))}
+					</div>
 				))}
 			</div>
 		</section>

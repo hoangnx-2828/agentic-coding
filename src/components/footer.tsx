@@ -24,8 +24,8 @@ export function Footer({ variant = "full" }: FooterProps) {
 	}
 
 	return (
-		<footer className="border-t border-divider px-6 py-6 md:px-[90px] md:py-10">
-			<div className="flex flex-col md:flex-row items-center justify-between gap-6">
+		<footer className="border-t border-divider py-6 md:py-10">
+			<div className="max-w-[1224px] mx-auto w-full px-6 flex flex-col md:flex-row items-center justify-between gap-6">
 				{/* Left: SAA logo */}
 				<div className="flex-shrink-0">
 					<Link href="/">

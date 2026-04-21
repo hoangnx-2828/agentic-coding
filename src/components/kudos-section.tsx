@@ -6,7 +6,7 @@ export function KudosSection() {
 	const t = useTranslations("homepage");
 
 	return (
-		<section className="px-6 md:px-12 xl:px-36 py-16">
+		<section className="max-w-[1224px] mx-auto w-full px-6 py-16">
 			<div className="relative rounded-2xl overflow-hidden">
 				{/* Background image */}
 				<Image
