@@ -10,16 +10,14 @@ export function HeroSection() {
 
 	return (
 		<section className="relative bg-bg overflow-hidden">
-			{/* Keyvisual BG — full-bleed, 1512x1392px, cover from top-center */}
-			<div className="absolute inset-x-0 top-0 h-[1392px]">
-				<Image
-					src="/images/key-visual-bg.png"
-					alt=""
-					fill
-					priority
-					className="object-cover object-[50%_0%]"
-				/>
-			</div>
+			{/* Keyvisual BG — full-bleed, covers entire section, center/cover */}
+			<Image
+				src="/images/key-visual-bg.png"
+				alt=""
+				fill
+				priority
+				className="object-cover"
+			/>
 
 			{/* Cover gradient overlay — 1480px tall, 12deg angle per Figma */}
 			<div
