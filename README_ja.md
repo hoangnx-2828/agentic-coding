@@ -67,11 +67,11 @@ git remote add origin git@github.com:sun-asterisk-internal/agentic-coding-hands-
 
 ### ステップ 2: MoMorph Web へのサインインと GitHub アカウントの連携
 
+> **注意:** この MoMorph ハンズオンはすでに `sun-asterisk-internal/agentic-coding-hands-on` リポジトリと連携済みです。GitHub アカウントを MoMorph に連携するだけで使用できます。ステップ 3 の **Select Repository** フィールドは、たとえ空欄で表示されていても絶対に更新しないでください。変更すると、他の参加者がアクセスして実習できなくなります。
+
 1. [MoMorph Web](https://momorph.ai/) にアクセスし、Figma アカウント（`*@sun-asterisk.com` メール）でサインインします。
 2. 次の Figma ファイルリンクを入力して続行します: https://www.figma.com/design/9ypp4enmFmdK3YAFJLIu6C/SAA-2025---Internal-Live-Coding
-3. **Settings → GitHub → Connect** で GitHub アカウントを MoMorph に連携し、この手順で `sun-asterisk-internal/agentic-coding-hands-on` リポジトリへのアクセス権限を付与済みであることを必ず確認してください。
-
-> **注意:** このリポジトリはすでにシステム上で MoMorph および Figma プロジェクトと連携されています。個人の GitHub アカウントを MoMorph に連携するだけで使用できます。
+3. **Settings → GitHub → Connect** で GitHub アカウントを MoMorph に連携します。**Select Repository** フィールドは絶対に更新しないでください。
 
 ### ステップ 3: MoMorph CLI のインストール
 

@@ -67,11 +67,11 @@ git remote add origin git@github.com:sun-asterisk-internal/agentic-coding-hands-
 
 ### Step 2: Sign in to MoMorph Web and connect your GitHub account
 
+> **Note:** This MoMorph hands-on is already linked to the `sun-asterisk-internal/agentic-coding-hands-on` repository. You only need to connect your GitHub account to MoMorph to get started. Do not update the **Select Repository** field in step 3, even if it appears empty. If changed, other participants will not be able to access and practice.
+
 1. Go to [MoMorph Web](https://momorph.ai/) and sign in with your Figma account (use your `*@sun-asterisk.com` email).
 2. Enter the following Figma file link to continue: https://www.figma.com/design/9ypp4enmFmdK3YAFJLIu6C/SAA-2025---Internal-Live-Coding
-3. Go to **Settings → GitHub → Connect** to link your GitHub account with MoMorph, and make sure you have granted access to the `sun-asterisk-internal/agentic-coding-hands-on` repository in this step.
-
-> **Note:** This repository is already connected to MoMorph and the Figma project on the system. You only need to connect your personal GitHub account to MoMorph to get started.
+3. Go to **Settings → GitHub → Connect** to link your GitHub account with MoMorph. Do not update the **Select Repository** field.
 
 ### Step 3: Install MoMorph CLI
 
