@@ -1,0 +1,3 @@
+- [Next 16 conventions](project_next16-conventions.md) — proxy.ts replaces middleware.ts; check node_modules/next/dist/docs before flagging as wrong
+- [Node version gotcha](project_node-version-gotcha.md) — repo needs Node 22, shell defaults to nvm's 20.9, `nvm use 22` before tsc/test/lint
+- [Kudo-saa auth architecture](project_kudo-saa-auth-architecture.md) — Google-only login intent vs leftover email/password backdoor

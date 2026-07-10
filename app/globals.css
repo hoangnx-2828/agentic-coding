@@ -24,3 +24,71 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Secret Box — rebuilt from the design video (Peek 2026-07-06 11-34.mp4):
+   golden sparkles swirl above the idle box; on open the lid lifts and a
+   burst of light floods the frame before the reveal. */
+
+/* One sparkle: rises ~150px on a soft S-curve while twinkling out. Per-dot
+   variance comes from CSS vars (--amp, --dur, --delay, --size) set inline. */
+@keyframes swirl-rise {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+  10%  { opacity: 1; }
+  30%  { transform: translate(calc(var(--amp) * 1px), -45px) scale(0.9); opacity: 0.9; }
+  55%  { transform: translate(calc(var(--amp) * -0.8px), -95px) scale(0.7); opacity: 1; }
+  80%  { transform: translate(calc(var(--amp) * 0.5px), -135px) scale(0.5); opacity: 0.5; }
+  100% { transform: translate(0, -160px) scale(0.3); opacity: 0; }
+}
+.animate-swirl-rise {
+  animation: swirl-rise var(--dur, 2.6s) linear var(--delay, 0s) infinite;
+}
+
+/* The open flash: a warm core of light blooming from the box mouth. */
+@keyframes box-flash {
+  0%   { opacity: 0; transform: scale(0.2); }
+  40%  { opacity: 1; transform: scale(1.1); }
+  70%  { opacity: 1; transform: scale(1.8); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+.animate-box-flash {
+  animation: box-flash 1s ease-out forwards;
+}
+
+/* Small excited wobble the instant the box is clicked (before the lid lifts). */
+@keyframes box-wobble {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-3deg) scale(1.02); }
+  40% { transform: rotate(3deg) scale(1.03); }
+  60% { transform: rotate(-2deg) scale(1.04); }
+  80% { transform: rotate(2deg) scale(1.05); }
+}
+.animate-box-wobble {
+  animation: box-wobble 0.55s ease-in-out;
+}
+
+@keyframes reveal-pop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  70%  { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-reveal-pop {
+  animation: reveal-pop 0.5s ease-out forwards;
+}
+
+/* ── Secret Box IDLE (pure CSS, from the design video): the box floats while a
+   bright ribbon of light spins on the podium and two golden comets orbit it. ── */
+
+/* Box gently floats while it waits. */
+@keyframes box-idle {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+.animate-box-idle { animation: box-idle 3.4s ease-in-out infinite; }
+
+/* Warm halo breathing behind the box. */
+@keyframes aura-pulse {
+  0%, 100% { opacity: 0.4;  transform: translate(-50%, -50%) scale(0.92); }
+  50%      { opacity: 0.78; transform: translate(-50%, -50%) scale(1.08); }
+}
+.animate-aura-pulse { animation: aura-pulse 2.6s ease-in-out infinite; }
+

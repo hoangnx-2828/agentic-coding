@@ -1,65 +1,85 @@
 import Image from "next/image";
+import { Montserrat } from "next/font/google";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { getEventStartMs } from "@/lib/event/event-config";
+import { getMenuContent } from "@/lib/i18n/dictionaries/menu-content";
+import SiteHeader from "@/components/home/site-header";
+import HeroSection from "@/components/home/hero-section";
+import RootFurtherSection from "@/components/home/root-further-section";
+import AwardsSection from "@/components/home/awards-section";
+import KudosSection from "@/components/home/kudos-section";
+import SiteFooter from "@/components/home/site-footer";
+import QuickWidget from "@/components/home/quick-widget";
 
-export default function Home() {
+const montserrat = Montserrat({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "700", "800"],
+  variable: "--font-montserrat",
+});
+
+/**
+ * Homepage — Figma "Homepage SAA" (i87tDx10uM). Public landing after login.
+ * TODO(auth): the header shows an authenticated user (notifications + account);
+ * gate/personalize once the session is wired into the homepage.
+ */
+export default async function HomePage() {
+  const locale = await getLocale();
+  const dict = await getDictionary(locale);
+  const t = dict.home;
+  const targetMs = getEventStartMs();
+  // Server-render timestamp handed to the client so SSR and first client render
+  // agree (no hydration flash). Intentional in an RSC — evaluated once per request.
+  // eslint-disable-next-line react-hooks/purity
+  const initialNowMs = Date.now();
+  const countdownLabels = {
+    days: dict.countdown.days,
+    hours: dict.countdown.hours,
+    minutes: dict.countdown.minutes,
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className={`${montserrat.variable} flex min-h-screen flex-col bg-[#00101A] text-white`}>
+      <SiteHeader locale={locale} t={t} />
+      <main className="flex-1">
+        {/* The clean key visual (1512×1392, art only — no text/UI baked in) spans
+            BOTH the hero and the Root Further narrative, exactly like the design.
+            All UI on top is real DOM, so the art can scale at any viewport. */}
+        <div className="relative bg-[#00101A]">
+          <Image
+            src="/keyvisual/kv-hero.jpg"
+            alt=""
+            fill
+            priority
+            aria-hidden
+            className="select-none object-cover object-right-top"
+          />
+          {/* Fade the key-visual art into the page navy from top → bottom, so the
+              art reads clearly behind the hero but the Root Further narrative
+              below sits on solid #00101A (design B4). */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            aria-hidden
+            style={{
+              background:
+                "linear-gradient(to bottom, transparent 0px, transparent 460px, rgba(0,16,26,0.55) 700px, #00101A 940px)",
+            }}
+          />
+          <HeroSection
+            t={t}
+            countdownLabels={countdownLabels}
+            targetMs={targetMs}
+            initialNowMs={initialNowMs}
+          />
+          <RootFurtherSection t={t.rootFurther} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <AwardsSection locale={locale} t={t.awards} />
+        <KudosSection t={t.kudos} />
       </main>
+      <SiteFooter t={t} />
+      <QuickWidget
+        labels={{ quickWidget: t.a11y.quickWidget, rules: getMenuContent(locale).rules, writeKudos: getMenuContent(locale).writeKudos }}
+      />
     </div>
   );
 }

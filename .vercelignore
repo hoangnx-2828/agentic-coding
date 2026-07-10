@@ -1,0 +1,31 @@
+# Keep dev-only files OUT of the Vercel deploy upload. They are NOT part of the
+# built app (Next ignores them), so excluding them keeps deploys fast + clean.
+# (Everything here stays in git; this only scopes what gets uploaded to Vercel.)
+# NOTE: paths are ROOT-ANCHORED with a leading "/" so they never match nested
+# dirs like lib/supabase (a bare "supabase" would — and broke the build once).
+
+# Tests & test tooling
+**/__tests__
+/e2e
+/test
+/playwright.config.ts
+/vitest.config.ts
+/vitest.setup.ts
+
+# Generated test/QA artifacts
+/coverage
+/test-results
+/playwright-report
+/.playwright-mcp
+
+# Project docs / planning / working notes
+/plans
+/docs
+/resources
+*.md
+
+# Backend tooling (DB provisioned separately; not needed at build/runtime)
+/supabase
+
+# Local stray download (also gitignored)
+/kuro_test_googleauth.json
